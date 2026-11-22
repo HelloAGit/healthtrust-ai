@@ -12,6 +12,30 @@ disclosure, zero-knowledge proofs, Concordium integration, AI, compliance
 decisions, production-grade security or standards interoperability. Never use
 real clinician, patient or other sensitive data.
 
+## Current capabilities
+
+- **Credential issuance:** A fictional issuer creates an Ed25519-signed,
+  VC-shaped credential containing a synthetic clinician's specialty,
+  registration status and training.
+- **Demonstration wallet:** The holder role can view issued credentials and
+  their local revocation status.
+- **Consent and presentation:** A verifier creates a five-minute disclosure
+  request. The holder previews the full set of claims and explicitly approves
+  sharing before the server signs a presentation.
+- **Verification:** The API checks the configured issuer and holder signatures,
+  credential status and expiry, audience, nonce and request binding. A request
+  is consumed once to prevent replay. Verification is not an eligibility
+  decision.
+- **Revocation and audit:** The issuer role can revoke a credential through
+  the API. Successful issuance, requests, approvals, revocations and
+  verifications produce minimal local audit records.
+- **Developer tools:** A Next.js guided demo, versioned FastAPI endpoints,
+  OpenAPI documentation, local database persistence, focused backend tests
+  and frontend build and type checks.
+
+These are local demonstration capabilities; see the limitations above and the
+roadmap for features that are not yet implemented.
+
 ## Local demonstration
 
 Requires Python 3.12+ and Node.js 20.9+. Run only on a trusted local machine.
