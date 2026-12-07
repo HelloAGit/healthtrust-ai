@@ -1,0 +1,13 @@
+.git
+.venv
+work
+outputs
+**/node_modules
+**/.next
+**/.next-e2e
+**/__pycache__
+**/.pytest_cache
+.env*
+*.db
+*.pem
+*.key

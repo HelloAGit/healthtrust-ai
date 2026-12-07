@@ -53,6 +53,7 @@ def install_transports(app, principal, session):
             raise HTTPException(403, "Untrusted origin")
         id, method = body.get("id"), body.get("method")
         if body.get("jsonrpc") != "2.0": return rpc_error(id, -32600, "Invalid Request")
+        if not isinstance(body.get("params", {}), dict): return rpc_error(id, -32602, "Invalid params")
         if method == "notifications/initialized": return Response(status_code=202)
         if method == "initialize":
             version = body.get("params", {}).get("protocolVersion", "2025-03-26")

@@ -1,0 +1,36 @@
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: healthtrust
+      POSTGRES_USER: healthtrust
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set a local database password in .env.platform}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U healthtrust"]
+      interval: 5s
+      retries: 10
+  api:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    env_file: .env.platform
+    environment:
+      PLATFORM_DATABASE_URL: postgresql+psycopg://healthtrust:${POSTGRES_PASSWORD}@db:5432/healthtrust
+      AUTH_PUBLIC_KEY_FILE: /run/auth-public.pem
+      CHAIN_READER_URL: http://web:3000/api/chain
+    volumes:
+      - ./work/local/auth-public.pem:/run/auth-public.pem:ro
+    depends_on:
+      db:
+        condition: service_healthy
+    ports: ["127.0.0.1:8000:8000"]
+    command: ["sh", "-c", "python -m healthtrust.migrate && exec uvicorn healthtrust.api:app --host 0.0.0.0 --port 8000"]
+  web:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    ports: ["127.0.0.1:3000:3000"]
+volumes:
+  pgdata:

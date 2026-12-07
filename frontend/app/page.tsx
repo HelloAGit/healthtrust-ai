@@ -8,7 +8,7 @@ export default function Home() {
         <p className="eyebrow">CREDENTIAL VERIFICATION, EXPLAINED</p>
         <h1>Build trust in every credential.</h1>
         <p>A technical demonstration of signed synthetic credentials, explicit consent and verification.</p>
-        <Link className="button" href="/demo">Open demonstration <span aria-hidden>→</span></Link>
+        <Link className="button" href="/dashboard">Open workspace <span aria-hidden>→</span></Link>
       </section>
       <section className="grid">
         <article><h2>Issue</h2><p>A fictional issuer signs a synthetic clinician credential.</p></article>
