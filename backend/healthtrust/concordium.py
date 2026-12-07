@@ -75,7 +75,7 @@ class Concordium:
     def registry(self, tool=None, args=None):
         self.enabled()
         allowed = {"network_status", "contract_info", "agent_registry_capabilities", "build_register",
-                   "get_agent", "is_active", "verify_agent_card", "agents_by_owner"}
+                   "agent_of", "is_active", "verify_agent_card", "agents_by_owner"}
         if tool and tool not in allowed:
             raise HTTPException(403, "Registry tool not allowed")
         try:
@@ -101,3 +101,19 @@ class Concordium:
                         "notice": "Tool result is evidence, not transaction finality or a verification badge."}
         except (httpx.HTTPError, ValueError, KeyError, TypeError) as exc:
             raise HTTPException(503, "Registry unavailable or schema incompatible; no registration claimed") from exc
+
+    def transaction(self, hash):
+        return self.http("GET", self.config.chain_reader_url.rstrip("/") + "/" + hash)
+
+    @staticmethod
+    def tool_data(envelope):
+        result = envelope["result"]
+        if "structuredContent" in result:
+            return result["structuredContent"]
+        texts = [x["text"] for x in result.get("content", []) if x.get("type") == "text"]
+        if len(texts) != 1:
+            raise HTTPException(502, "Ambiguous registry evidence")
+        try:
+            return json.loads(texts[0])
+        except ValueError:
+            raise HTTPException(502, "Invalid registry evidence")

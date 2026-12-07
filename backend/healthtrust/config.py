@@ -18,6 +18,7 @@ class Config:
     metadata_url: str = ""
     live_enabled: bool = False
     rate_limit: int = 120
+    chain_reader_url: str = "http://localhost:3000/api/chain"
 
     @classmethod
     def from_env(cls):
@@ -34,4 +35,5 @@ class Config:
             schema_url=os.getenv("CREDENTIAL_SCHEMA_URL", ""),
             metadata_url=os.getenv("CREDENTIAL_METADATA_URL", ""),
             live_enabled=os.getenv("ENABLE_LIVE_TESTNET", "false") == "true",
+            chain_reader_url=os.getenv("CHAIN_READER_URL", "http://localhost:3000/api/chain"),
         )

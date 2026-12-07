@@ -38,6 +38,8 @@ class Services:
 
     def issue(self, s, p, id, data: IssueInput):
         p.require("holder")
+        if hasattr(self.chain, "enabled"):
+            self.chain.enabled()
         row, value = self.store.get(s, p, "credential", id)
         if value["holder_subject"] != p.subject:
             raise HTTPException(404, "Record not found")
@@ -136,7 +138,10 @@ class Services:
             registry = value["issuer"].split("/issuer")[0]
             if not re.fullmatch(re.escape(registry) + r"/credentialEntry/[0-9a-f]{64}", statements[0]["id"]):
                 raise ValueError("Untrusted credential registry")
-            block_time = datetime.fromisoformat(evidence["blockTime"].replace("Z", "+00:00")).timestamp()
+            timestamp = datetime.fromisoformat(evidence["blockTime"].replace("Z", "+00:00"))
+            if timestamp.tzinfo is None:
+                raise ValueError("Timezone required")
+            block_time = timestamp.timestamp()
             if abs(time.time() - block_time) > 300:
                 raise ValueError("Stale status evidence")
         except (KeyError, ValueError, TypeError, IndexError):

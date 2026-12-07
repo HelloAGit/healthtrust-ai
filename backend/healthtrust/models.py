@@ -48,3 +48,12 @@ class PolicyInput(Strict):
 class RegistryInput(Strict):
     sender: str = Field(pattern=r"^[1-9A-HJ-NP-Za-km-z]{50}$")
     agent_uri: str = Field(pattern=r"^https://", max_length=500)
+
+
+class RegistryCheck(Strict):
+    token_id: str = Field(pattern=r"^[0-9]{1,20}$")
+    owner_account: str = Field(pattern=r"^[1-9A-HJ-NP-Za-km-z]{50}$")
+
+
+class AnchorInput(Strict):
+    transaction_hash: str = Field(pattern=r"^[0-9a-f]{64}$")
