@@ -1,5 +1,24 @@
 # Implementation audit
 
+## HTTPS deployment update — 7 December 2026
+
+User-authorized Vercel deployment completed for source commit `908cf8b`:
+[HealthTrust HTTPS dashboard](https://healthtrust-ai-nine.vercel.app/dashboard).
+The deployment is Ready and both services built. Unauthenticated dashboard and
+same-origin health readback returned HTTP 200. Browser inspection confirmed the
+exact user-supplied Ethereum address, ownership-unverified label and setup-required
+notice. Public address configuration grants no authentication or spending rights.
+A separate Concordium Testnet account is still required for native signing and
+genuine CIS-8 proof would be required to link it to Ethereum.
+
+This increment passed 37 backend tests (one PostgreSQL integration skip), six
+desktop/mobile bridge/E2E checks and frontend typecheck/build. The private hosted
+API explicitly requires managed PostgreSQL, encryption and identity settings;
+credential operations return 503 until provisioned. No local keys, demo tokens
+or local data were uploaded. The single CLI-created verification bypass was
+revoked after testing. No new on-chain evidence exists. Core acceptance remains
+incomplete; this supersedes earlier statements that no deployment existed.
+
 ## Current acceptance: 7 December 2026 — INCOMPLETE
 
 The sections dated November below are historical. The current implementation

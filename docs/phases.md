@@ -1,5 +1,17 @@
 # Implementation phases
 
+## 5 — Vercel HTTPS deployment and public wallet profile
+
+User requested Vercel hosting and supplied an Ethereum address. Added integrated
+public Next.js/private FastAPI services, same-origin authenticated bridge,
+secret/data upload exclusions and explicit hosted setup-required behavior.
+Configured the public Ethereum address as unverified, without using it as a
+Concordium account. PR #10 carries the implementation. Source `908cf8b` deployed
+Ready at https://healthtrust-ai-nine.vercel.app/dashboard. HTTP and browser
+readback passed. Local validation: 37 backend passes, one PostgreSQL skip, six
+desktop/mobile E2E passes, typecheck/build passed. Next dependency: hosted DB,
+encryption/identity provisioning, separate native Testnet wallet and live gates.
+
 ## 1 — Recovery (7 December 2026)
 
 Inspected both remote branches and all tracked source files. Main at `5ee1c25`

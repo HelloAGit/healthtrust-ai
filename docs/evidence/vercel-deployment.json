@@ -1,0 +1,19 @@
+{
+  "observed_date": "2026-12-07",
+  "source_commit": "908cf8b640476c5672683a85f2c2b56fbc90fa8c",
+  "provider": "Vercel",
+  "project": "healthtrust-ai",
+  "deployment_id": "dpl_EP7YQ6fZynvvcA2CoAY5uaPGZ5nY",
+  "ready_state": "READY",
+  "production_url": "https://healthtrust-ai-nine.vercel.app",
+  "dashboard_url": "https://healthtrust-ai-nine.vercel.app/dashboard",
+  "services": ["public Next.js frontend", "private FastAPI backend"],
+  "unauthenticated_dashboard_http_status": 200,
+  "unauthenticated_health_http_status": 200,
+  "hosted_mode": "setup-required",
+  "live_testnet_calls": false,
+  "wallet_profile": "User-provided external Ethereum address displayed; ownership unverified; separate Concordium Testnet account required",
+  "temporary_verification_bypasses_remaining": 0,
+  "local_validation": { "backend_passed": 37, "postgresql_skipped": 1, "desktop_mobile_e2e_passed": 6, "typecheck": "passed", "production_build": "passed" },
+  "on_chain_evidence": []
+}
