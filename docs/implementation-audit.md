@@ -1,5 +1,73 @@
 # Implementation audit
 
+## Current acceptance: 7 December 2026 — INCOMPLETE
+
+The sections dated November below are historical. The current implementation
+is on stacked feature branches; main is deliberately not merged. Both available
+original branches and every tracked source/config/test file were inspected.
+Main `5ee1c25` contained README only; code was restored from feature branch
+`278a857`, preserving the existing demo and its tests.
+
+| Requirement | Implemented and locally checked | Open acceptance dependency |
+| --- | --- | --- |
+| 1. Repository recovery | Restored existing app; separate recovery PR #6 | Review/merge through PR workflow |
+| 2. Modular architecture | Next.js/TS, separate FastAPI services/auth/store/transports, encrypted SQLAlchemy, Alembic and PostgreSQL Compose | PostgreSQL/container CI execution and operational validation |
+| 3. Testnet/wallet/finality | SDK genesis guard; wallet submission; fixed node readback and reject handling | No project wallet transaction/finality evidence |
+| 4. Four credential categories | Synthetic enums/schema, wallet add callback and official issuer adapter | Deploy issuer and issue all four categories on Testnet |
+| 5. Genuine proofs | Wallet statement builder; official crypto verifier; deterministic binding/freshness/replay checks | No wallet-generated ZK proof has been successfully verified live; fixtures are not proofs |
+| 6. Four agents | Narrow deterministic Credential/Verification/Compliance/Audit services | No LLM reasoning layer (optional); no autonomous decisions |
+| 7. CIS-8004 | Cards, preparation, schema-byte comparison/simulation, owner/hash/status observations | No registered project agents; independent card conformance and wallet ownership enrollment incomplete |
+| 8. Official MCP | Fixed endpoint, session/discovery/read/build adapter, Testnet forced | Hosted HTTP framing failed in this environment; normal end-to-end session unconfirmed |
+| 9. HealthTrust MCP | Four authenticated/authorized tools; official MCP SDK initialization/discovery/call passes locally | Broader deployed multi-client conformance remains open |
+| 10. A2A | Discovery, verified bearer identity, tasks/idempotency, transactional crash recovery; official SDK card/send/poll passes locally | Synchronous local agents only; no deployed peer/chain identity or outbound delegation |
+| 11. Audit | Encrypted off-chain events, fresh random salts/commitments, wallet registerData and exact finality readback | No genuine anchor evidence; immutable checkpoint/deletion detection missing |
+| 12. Optional x402 | Explicitly disabled; no execution or receipts | Recipient limits, spending budget, approvals/idempotency/receipts required before enabling |
+| 13. Dashboard | All eight requested light-theme sections, desktop/mobile navigation and consent gates | Wallet extension/live journey awaits provisioning |
+| 14. Security | Signed JWT claims/roles, tenant/subject boundaries, encryption, wallet custody, request limits, fixed policy/schema injection defenses | Production login/session/enrollment, revocation/JWKS, KMS/RLS, shared quotas, CSP and independent assessment |
+| 15. Tests/CI | Preserved + platform tests; desktop/mobile E2E; PostgreSQL/container/migration workflow; manual staging CD | Latest expanded hosted CI not yet proven; no live cryptographic acceptance |
+| 16. Reproducibility/deployment | Pinned direct Python dependencies, npm lock, Docker/Compose and Vercel/Render instructions | No deployment or local Docker/PostgreSQL runtime |
+
+### Validation observed locally
+
+- Backend: **35 passed, 1 skipped** (the PostgreSQL test needs a dedicated URL).
+  Includes official MCP 2.3.0 and A2A 0.3.22 client exchanges through ASGI HTTP.
+- E2E: **4 passed**, covering desktop/mobile navigation, authentication, request,
+  policy rejection without proof, holder preview and consent/wallet gates.
+- Frontend typecheck and production build passed. Visual browser inspection
+  caught an SDK SSR/WASM load error; deferred browser imports and server package
+  externalization corrected it. Windows build needed package junction permission.
+- Explicit migration ran successfully and reran without schema changes.
+- `pip check` passed. Installed-environment `pip-audit` reported no known
+  vulnerabilities after patching FastAPI/Starlette/pip. `npm audit` reported zero
+  vulnerabilities after overriding the SDK's vulnerable UUID dependency.
+- The final SDK test environment completed without warnings; the earlier
+  httpx TestClient warning disappeared after the current SDK installed httpx2.
+- Recovery PR #6's original hosted Demo checks completed successfully in
+  [run 47898785303](https://github.com/HelloAGit/healthtrust-ai/actions/runs/47898785303).
+  This does not establish the later platform's hosted checks.
+
+### Genuine external evidence and transport limits
+
+Official docs and issuer/verifier source were inspected. A public diagnostic
+`tools/call contract_info` with `network=testnet` returned CIS-8004 `<12802,0>`
+and CIS-8 `<12801,0>` on 7 December. Normal curl/httpx processing failed on
+malformed HTTP chunk framing. The captured raw JSON could be parsed for that
+diagnostic read only. The adapter correctly returns unavailable instead of
+declaring registration. There are **no project-issued live credentials, accepted
+ZK presentations, registered agents, payment receipts or audit anchor hashes**
+in the evidence record.
+
+### Next dependency
+
+Provision a wallet-owned Testnet issuer registry and privately operated official
+issuer, publish schema/metadata, configure the local public identifiers, and
+run the documented wallet acceptance sequence. Keys remain in wallet/issuer
+secret storage. Complete PostgreSQL/container CI and independent MCP/A2A/card
+checks, implement missing enrollment/operational controls, then assess all
+mandatory live gates. Optional payments may stay disabled. Until then the
+project is an implemented research platform with open core acceptance gates,
+not a completed or production-ready credential verification platform.
+
 ## Baseline: 2026-11-22
 
 Audited `main` at `4e6ccfa46224c61974caae74dd72edabec3e7e7d`. The

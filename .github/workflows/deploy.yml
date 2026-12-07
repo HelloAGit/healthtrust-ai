@@ -1,0 +1,29 @@
+name: Deploy synthetic staging
+on:
+  workflow_dispatch:
+    inputs:
+      confirm_synthetic_testnet:
+        description: Deploy this reviewed branch to synthetic Testnet staging
+        type: boolean
+        required: true
+        default: false
+permissions:
+  contents: read
+jobs:
+  api:
+    if: inputs.confirm_synthetic_testnet
+    environment: staging
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r backend/requirements-dev.txt
+      - run: PYTHONPATH=backend pytest -q backend/tests
+      - name: Trigger configured Render staging deploy
+        env:
+          RENDER_DEPLOY_HOOK: ${{ secrets.RENDER_DEPLOY_HOOK }}
+        run: |
+          test -n "$RENDER_DEPLOY_HOOK"
+          curl --fail --silent --show-error --request POST "$RENDER_DEPLOY_HOOK" > /dev/null

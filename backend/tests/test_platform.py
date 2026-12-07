@@ -231,3 +231,42 @@ def test_two_stale_record_versions_cannot_both_consume(platform):
         app.state.store.change(first, row1, {"consumed": True}); first.commit()
         with pytest.raises(HTTPException) as exc: app.state.store.change(second, row2, {"consumed": True})
         assert exc.value.status_code == 409
+
+
+def test_official_mcp_client_initializes_discovers_and_calls(platform):
+    import asyncio
+    import httpx2 as httpx
+    from mcp import ClientSession
+    from mcp.client.streamable_http import streamable_http_client
+    _, app, _, token = platform
+    async def exchange():
+        async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), headers=token("auditor")) as client:
+            async with streamable_http_client("http://test/mcp", http_client=client) as (read, write):
+                async with ClientSession(read, write) as mcp:
+                    initialized = await mcp.initialize()
+                    assert initialized.server_info.name == "HealthTrust"
+                    listed = await mcp.list_tools()
+                    assert len(listed.tools) == 4
+                    result = await mcp.call_tool("audit_verification", {})
+                    assert not result.is_error
+    asyncio.run(exchange())
+
+
+def test_official_a2a_client_card_send_and_poll(platform):
+    import asyncio
+    import httpx
+    from a2a.client.transports.jsonrpc import JsonRpcTransport
+    from a2a.types import AgentCard, MessageSendParams, TaskQueryParams
+    _, app, _, token = platform
+    async def exchange():
+        async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), headers=token("verifier")) as client:
+            response = await client.get("http://test/agents/verification/.well-known/agent-card.json")
+            card = AgentCard.model_validate(response.json())
+            transport = JsonRpcTransport(client, card)
+            params = MessageSendParams.model_validate({"message": {"role": "user", "messageId": "official-sdk-test",
+                "parts": [{"kind": "data", "data": {"holder_subject": "holder", "category": "professional-registration"}}]}})
+            task = await transport.send_message(params)
+            assert task.status.state.value == "completed"
+            polled = await transport.get_task(TaskQueryParams(id=task.id))
+            assert polled.id == task.id
+    asyncio.run(exchange())

@@ -22,6 +22,18 @@ encrypted PostgreSQL records, deterministic agents, proof protocol and audit.
 
 Each increment must report actual test results and external evidence. A failed
 or unexecuted live acceptance gate remains incomplete regardless of local tests.
+
+## 4 — Acceptance documentation and CI
+
+Added/updated all twelve requested documents, a current requirement-by-requirement
+audit, explicit live evidence limitations, starter schema/metadata instructions,
+PostgreSQL/container/migration/E2E CI and a manually gated staging deployment
+workflow. No deployment is triggered automatically. Local validation remains
+35 backend passes, one PostgreSQL skip, four E2E passes, successful type/build,
+migration rerun and dependency checks. Documentation links and workflow syntax
+are checked separately. Latest hosted platform CI is not assumed to have run.
+Next dependency remains wallet/issuer provisioning and genuine live acceptance;
+no completion claim or Mainnet use is authorized by a successful local check.
 `nRecovery validation: 10 backend tests passed; frontend typecheck and production build passed. Tests required local socket access outside the sandbox. Upstream deprecation warnings remain.
 
 ## 2 — Secure core

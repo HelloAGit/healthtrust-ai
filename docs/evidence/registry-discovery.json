@@ -1,0 +1,21 @@
+{
+  "observed_date": "2026-12-07",
+  "source": "https://agent-registry-mcp.concordium.com/mcp",
+  "request": {
+    "jsonrpc": "2.0",
+    "id": 2,
+    "method": "tools/call",
+    "params": { "name": "contract_info", "arguments": { "network": "testnet" } }
+  },
+  "diagnostic_result": {
+    "network": "testnet",
+    "network_name": "Concordium TestNet",
+    "cis8004_contract": { "index": 12802, "subindex": 0 },
+    "cis8_contract": { "index": 12801, "subindex": 0 },
+    "supported_standards": [],
+    "explorer_base": "https://testnet.ccdscan.io"
+  },
+  "transport": "Normal clients failed on malformed chunk framing. Raw JSON diagnostic payload parsed; no normal MCP session success inferred.",
+  "project_transaction_evidence": [],
+  "successful_project_zk_proofs": []
+}
