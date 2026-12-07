@@ -5,7 +5,7 @@ import { useState } from "react";
 
 type Role = "issuer" | "holder" | "verifier";
 type Json = Record<string, unknown> | unknown[];
-const api = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
+const api = process.env.NEXT_PUBLIC_API_URL || "/api/backend";
 
 export default function Demo() {
   const [tokens, setTokens] = useState<Record<Role, string>>({ issuer: "", holder: "", verifier: "" });

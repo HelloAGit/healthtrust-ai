@@ -1,4 +1,5 @@
 .workspace { --ink:#192f39; --muted:#637680; --line:#e1e8ec; --accent:#156c64; display:flex; min-height:100vh; color:var(--ink); background:#f6f8fa; font-family:Arial,sans-serif; font-size:14px; }
+.wallet-profile { margin-top:14px; }.wallet-profile code { display:block; overflow-wrap:anywhere; margin:4px 0; }.wallet-profile span { display:block; }
 .workspace button { font-size:13px; border-radius:6px; padding:11px 16px; background:var(--accent); white-space:normal; }
 .workspace a { color:#156c64; text-decoration:none; }
 .workspace .sidebar { width:238px; flex-shrink:0; background:#fff; border-right:1px solid var(--line); display:flex; flex-direction:column; padding:30px 18px 22px; position:sticky; top:0; height:100vh; }
