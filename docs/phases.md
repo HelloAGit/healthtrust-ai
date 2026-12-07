@@ -23,3 +23,7 @@ encrypted PostgreSQL records, deterministic agents, proof protocol and audit.
 Each increment must report actual test results and external evidence. A failed
 or unexecuted live acceptance gate remains incomplete regardless of local tests.
 `nRecovery validation: 10 backend tests passed; frontend typecheck and production build passed. Tests required local socket access outside the sandbox. Upstream deprecation warnings remain.
+
+## 2 — Secure core
+
+Added an isolated modular platform API, signed JWT principal validation, tenant/subject/role checks, encrypted storage, four deterministic agents, proof request/consent/evidence matching, randomized audit commitments, authenticated MCP and A2A tasks. The legacy demo remains isolated. 26 backend tests passed (10 preserved + 16 platform cases). Concordium fixtures test protocol and rejection logic only; no genuine cryptographic or Testnet success is claimed. Next dependency: wallet SDK UI, real issuer provisioning, registry/finality readback, migrations and deployment validation.
