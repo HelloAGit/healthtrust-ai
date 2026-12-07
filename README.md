@@ -8,6 +8,13 @@ issuance, genuine wallet ZK proof acceptance, CIS-8004 registration or chain
 anchoring. See the [implementation audit](docs/implementation-audit.md).
 HealthTrust does not make employment, professional eligibility or clinical decisions.
 
+**HTTPS workspace:** [healthtrust-ai-nine.vercel.app/dashboard](https://healthtrust-ai-nine.vercel.app/dashboard).
+The frontend and private FastAPI service are deployed on Vercel. Credential
+operations remain in explicit setup-required mode until hosted PostgreSQL,
+encryption and identity are configured. The supplied Ethereum address is shown
+as an unverified external wallet; native signing requires a Concordium Testnet
+account. See [deployment evidence](docs/evidence/vercel-deployment.json).
+
 ## Available implementation
 
 - Eight-section light dashboard at `/dashboard`; original signed demo at `/demo`.

@@ -3,6 +3,15 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 const token = (role: string) => readFileSync(path.resolve("../work/e2e", `${role}.token`), "utf8");
 
+test("same-origin bridge authenticates and blocks legacy routes and foreign origins", async ({ request }) => {
+  expect((await request.get("/api/backend/health")).ok()).toBe(true);
+  expect((await request.get("/api/backend/v2/overview")).status()).toBe(401);
+  expect((await request.get("/api/backend/v2/overview", { headers: { Authorization: `Bearer ${token("verifier")}` } })).ok()).toBe(true);
+  expect((await request.get("/api/backend/v1/wallet")).status()).toBe(404);
+  expect((await request.post("/api/backend/mcp", { headers: { Origin: "https://evil.example" }, data: {} })).status()).toBe(403);
+  expect((await request.post("/api/backend/mcp", { data: { oversized: "a".repeat(200_001) } })).status()).toBe(413);
+});
+
 test("workspace navigation and disabled spending are honest", async ({ page }) => {
   const errors: string[] = []; page.on("pageerror", e => errors.push(e.message));
   await page.goto("/dashboard");

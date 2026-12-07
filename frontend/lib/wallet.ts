@@ -2,12 +2,13 @@ import type { APIVerifiableCredential, WalletApi, SmartContractParameters } from
 import { TESTNET_GENESIS_HASH } from "./network";
 
 export type Statement = { type: "AttributeInSet" | "RevealAttribute"; attributeTag: string; set?: string[] };
-export async function testnetWallet(): Promise<{ wallet: WalletApi; account: string }> {
+export async function testnetWallet(expectedAccount = ""): Promise<{ wallet: WalletApi; account: string }> {
   const { detectConcordiumProvider } = await import("@concordium/browser-wallet-api-helpers");
   const wallet = await detectConcordiumProvider(3000);
   const account = await wallet.connect();
   if (!account) throw new Error("Wallet connection declined");
   await checkNetwork(wallet);
+  if (expectedAccount && account !== expectedAccount) throw new Error("Select the configured Testnet operator account in your wallet");
   return { wallet, account };
 }
 export async function checkNetwork(wallet: WalletApi) {

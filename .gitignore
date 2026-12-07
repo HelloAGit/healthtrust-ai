@@ -16,3 +16,6 @@ work/
 !.env.example
 *.pem
 *.key
+.vercel/
+.vercel
+.env*

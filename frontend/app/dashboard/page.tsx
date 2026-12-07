@@ -1,11 +1,13 @@
 "use client";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { APIVerifiableCredential, CredentialProof, WalletApi } from "@concordium/browser-wallet-api-helpers";
 import { anchorCommitment, issueToWallet, prove, registerAgent, testnetWallet, type RegistrationPlan, type Statement } from "../../lib/wallet";
 import "./workspace.css";
 
-const api = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
+const api = process.env.NEXT_PUBLIC_API_URL || "/api/backend";
+const expectedWallet = process.env.NEXT_PUBLIC_CONCORDIUM_OPERATOR_ADDRESS || "";
+const externalEthereum = process.env.NEXT_PUBLIC_ETHEREUM_ADDRESS || "";
 const tabs = ["Overview", "Credential Studio", "Proof Requests", "Agent Registry", "Agent Playground", "Governance Centre", "Audit Explorer", "Payments"] as const;
 const categories = ["professional-registration", "specialist-qualification", "mandatory-training", "professional-insurance"];
 type Row = { id: string; state: string; attributes: Record<string, string>; holder_subject: string; validFrom: string };
@@ -33,8 +35,20 @@ export default function Dashboard() {
   const [result, setResult] = useState<unknown>(null);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
+  const [setupNotice, setSetupNotice] = useState("");
+
+  useEffect(() => {
+    const controller = new AbortController();
+    fetch(`${api}/health`, { signal: controller.signal, cache: "no-store" }).then(r => r.json()).then(data => {
+      if (data.mode === "setup-required") setSetupNotice(data.notice || "Hosted API configuration is required.");
+    }).catch(() => { if (!controller.signal.aborted) setSetupNotice("API is not connected. Credential operations remain unavailable."); });
+    return () => controller.abort();
+  }, []);
 
   async function call(path: string, method = "GET", body?: unknown) {
+    if (body && typeof body === "object" && "agent_uri" in body && typeof body.agent_uri === "string") {
+      body = { ...body, agent_uri: new URL(body.agent_uri, window.location.origin).href };
+    }
     const response = await fetch(`${api}${path}`, { method,
       headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
       body: body === undefined ? undefined : JSON.stringify(body), cache: "no-store" });
@@ -62,7 +76,7 @@ export default function Dashboard() {
     </nav>
     <div className="workspace-body">
       <div className="topbar"><span>HealthTrust <span className="divider">/</span> <strong>{tab}</strong></span><div className="topbar-actions"><span className="network-tag">TESTNET</span><button className="quiet" disabled={busy} onClick={() => run(async () => {
-        const connected = await testnetWallet(); setWallet(connected.wallet); setAccount(connected.account);
+        const connected = await testnetWallet(expectedWallet); setWallet(connected.wallet); setAccount(connected.account);
         connected.wallet.on("chainChanged", () => { setWallet(null); setAccount(""); setPreview(null); });
         connected.wallet.on("accountChanged", () => { setWallet(null); setAccount(""); setPreview(null); });
         connected.wallet.on("accountDisconnected", () => { setWallet(null); setAccount(""); });
@@ -71,7 +85,10 @@ export default function Dashboard() {
       <main className="workspace-main">
         <div className="workspace-heading"><div><div className="overline">WORKFORCE CREDENTIAL OPERATIONS</div><h1>{tab}</h1><p>{tab === "Overview" ? "A clear view of credentials, proof requests and the evidence behind them." : "Synthetic credentials. Explicit consent. Evidence you can inspect."}</p></div><span className="environment">Development workspace</span></div>
         <div className="notice-strip"><span>ⓘ</span><div><strong>Evidence before assurance.</strong> Live verification requires a wallet-generated proof and Testnet readback. Technical checks always leave workforce decisions to people.</div></div>
-        <section className="session-bar" aria-label="API session"><label>Access token<input type="password" autoComplete="off" placeholder="Paste a local role token or configured IdP token" value={token} onChange={e => { setToken(e.target.value); setOverview(null); setPreview(null); setAudits([]); setResult(null); }}/></label><button disabled={busy || !token} onClick={() => run(refresh)}>Load workspace</button><span>{overview ? `${overview.subject} · ${overview.roles.join(", ")}` : "No authenticated session"}</span></section>
+        {setupNotice && <div className="feedback" role="status">{setupNotice}</div>}
+        {expectedWallet && <div className="notice-strip">Configured Testnet operator: <code>{expectedWallet}</code> · Public address only; wallet control is checked when signing.</div>}
+        {externalEthereum && <div className="notice-strip wallet-profile"><div><strong>External Ethereum wallet</strong><code>{externalEthereum}</code><span>Ownership unverified. A separate Concordium Testnet account is required for native signing; CIS-8 linking requires proof of control.</span></div></div>}
+        <section className="session-bar" aria-label="API session"><label>Access token<input type="password" autoComplete="off" placeholder="Paste a local role token or configured IdP token" value={token} onChange={e => { setToken(e.target.value); setOverview(null); setPreview(null); setAudits([]); setResult(null); }}/></label><button disabled={busy || !token || Boolean(setupNotice)} onClick={() => run(refresh)}>Load workspace</button><span>{overview ? `${overview.subject} · ${overview.roles.join(", ")}` : "No authenticated session"}</span></section>
 
         {tab === "Overview" && <>
           <div className="metric-grid">{[["Credentials", overview?.credentials.length, "Visible to this session"], ["Proof requests", overview?.requests.length, "Bound to holder and verifier"], ["Verified proofs", overview?.requests.filter(r => r.state === "verified").length, "Historical checks; inspect freshness"], ["Specialist agents", 4, "Local agents · registration unconfirmed"]].map(([label, count, text]) => <article className="metric" key={label}><span>{label}</span><strong>{count ?? "—"}</strong><small>{text}</small></article>)}</div>

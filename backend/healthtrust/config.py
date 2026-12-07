@@ -25,7 +25,7 @@ class Config:
         return cls(
             database_url=os.environ["PLATFORM_DATABASE_URL"],
             encryption_key=os.environ["STORAGE_ENCRYPTION_KEY"],
-            auth_public_key=Path(os.environ["AUTH_PUBLIC_KEY_FILE"]).read_text(),
+            auth_public_key=os.getenv("AUTH_PUBLIC_KEY_PEM") or Path(os.environ["AUTH_PUBLIC_KEY_FILE"]).read_text(),
             auth_issuer=os.getenv("AUTH_ISSUER", "https://healthtrust.local"),
             auth_audience=os.getenv("AUTH_AUDIENCE", "healthtrust-api"),
             origin=os.getenv("FRONTEND_ORIGIN", "http://localhost:3000"),
