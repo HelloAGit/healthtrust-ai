@@ -1,26 +1,52 @@
-# Local demonstration protocol and security boundaries
+# Credential protocol
 
-The demo issues an Ed25519-signed JWT with VC-shaped claims using PyJWT.
-The format is not verified for interoperability or conformance with any W3C
-VC or presentation profile. A verifier creates a five-minute request with a
-random nonce. The holder role previews the complete credential and explicitly
-approves sharing. The server signs a presentation JWT using a separate demo
-holder key. Verification requires the configured issuer and holder signatures,
-issuer, subject, audience, request ID, nonce, time validity, the stored
-credential and non-revoked status. A conditional database update atomically
-consumes the request; subsequent attempts fail.
+## Separate profiles
 
-This is **not selective disclosure or zero knowledge**: the full credential is
-shared. Both private keys are controlled by the same server and a shared bearer
-token is not proof of an independent holder's identity or meaningful consent
-in a real deployment. Requests are not independently signed. The status
-registry is local and is not an authoritative external source. Failed attempts
-are not comprehensively audited. The database and keys are not encrypted at
-rest, there is no rate limiting, managed key lifecycle, multi-tenancy, TLS,
-revocation list interoperability, privacy-preserving telemetry or secure
-session management. Do not expose this service publicly or use real data.
+Legacy `/v1` signs full credentials and presentations with Ed25519. This is
+signature integrity within that demo, **not ZK**. Platform `/v2` uses Concordium
+wallet presentations and the official Testnet cryptographic verifier, followed
+by independent deterministic request/policy checks. Protocol fixtures are not proofs.
 
-Protocol work must use established standards and independently validated
-libraries, define a threat model, verify real holder binding, and fail closed.
-Concordium and any zero-knowledge proof require official supported flows and
-must not be represented by this demonstration.
+## Issuance
+
+An issuer principal creates a draft for a holder subject. Categories cover
+professional registration, specialist qualifications, mandatory training and
+professional insurance. Restricted fictional enums and `synthetic=true` are
+mandatory. No names, professional registration numbers or clinical fields exist.
+
+The holder reviews the wallet add-credential request. The wallet generates a
+fresh public credential key and invokes the API callback. The API reserves the
+draft, calls the private official issuer service and returns signed commitments
+and randomness directly to the wallet. Only encrypted draft/status metadata and
+the transaction hash are stored. Submission is not finality. The status route
+queries the issuer's node-backed endpoint and requires a finalized block and
+explicit success boolean. Unknown submissions cannot be automatically reissued;
+operator reconciliation tooling is still required.
+
+## Consent and proof
+
+1. Verifier creates a holder-bound five-minute request; server generates a fresh
+   256-bit challenge and fixed statement list, bound to tenant/verifier/purpose.
+2. Only the authenticated targeted holder can preview and submit. UI displays
+   exact statements and requires consent before the wallet separately approves.
+3. Membership proves synthetic marker, category and its configured condition.
+   Optional specialty revelation is explicit. Singleton membership logically
+   discloses that predicate's value; it hides other credential attributes.
+4. Backend submits the presentation to the official crypto verifier. It requires
+   matching challenge and exact statements, exactly one credential from the
+   trusted registry, a block hash and fresh block time.
+5. Backend rechecks expiry after the external call and atomically consumes the
+   request. Wrong challenge, extra statements, wrong issuer and replay fail.
+
+No signature, hash, filtered JSON or LLM answer substitutes for crypto proof
+verification. Proof bodies are not persisted. Encrypted records retain consent
+time, verified statements, block/time and presentation digest. A digest is an
+integrity reference, not a proof.
+
+API identity and wallet proof possession are separate trust factors. A production
+enrollment ceremony binding a person's organizational identity to their wallet
+is missing. Results therefore cannot establish professional identity or eligibility.
+
+References: [create proofs](https://docs.concordium.com/en/mainnet/how-to/web3-id/create-proofs.html),
+[issuer source](https://github.com/Concordium/concordium-web3id/tree/main/services/web3id-issuer),
+[verifier source](https://github.com/Concordium/concordium-web3id/tree/main/services/web3id-verifier).

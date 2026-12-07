@@ -1,0 +1,47 @@
+# Architecture
+
+```mermaid
+flowchart LR
+  U[Human] --> UI[Next.js dashboard]
+  UI --> W[Testnet wallet]
+  UI --> API[FastAPI]
+  API --> DB[(Encrypted PostgreSQL)]
+  API --> Issuer[Private Web3 ID issuer]
+  API --> Verifier[Official cryptographic verifier]
+  API --> MCP[Official registry MCP]
+  API --> Reader[Read-only Next.js chain endpoint]
+  Reader --> Node[Testnet gRPC node]
+  W --> Node
+  API --> Agents[Four deterministic agents / MCP / A2A]
+```
+
+`api.py` composes authentication, storage, services and transports. `services.py`
+enforces protocol rules independently of the transport. `concordium.py` owns
+fixed external endpoints and explicit Testnet selection. `store.py` encrypts
+JSON with Fernet authenticated encryption and binds tenant/kind/id inside the
+ciphertext. Composite keys and scoped queries isolate tenants; atomic version
+comparison protects transitions.
+
+Credential Agent drafts synthetic credentials. Verification Agent requests and
+verifies wallet presentations. Compliance Agent evaluates fixed technical
+predicates and requires human review. Audit Agent checks commitments. These
+are narrow deterministic services, not four autonomous LLMs. Remote descriptions
+and model text cannot become executable policy.
+
+Wallet secrets and proof generation remain in the extension. The private
+official issuer service separately controls issuer signing/account keys.
+Neither FastAPI nor hosted MCP accepts private keys. Issuer responses containing
+randomness go directly to the wallet and are not persisted or logged.
+
+PostgreSQL is the target transactional store; SQLite supports local work.
+`platform_records` holds encrypted drafts, requests, task artifacts, registry
+observations and audit records. Tenant, ID, kind and version remain visible
+operational metadata. Alembic migrations do not touch the legacy demo tables.
+
+A2A effects and task completion commit together; same message ID/input returns
+the existing task. Issuance reserves state before submitting a non-idempotent
+external transaction; uncertain outcomes require reconciliation, never auto-retry.
+
+Remaining limits: no distributed limiter, tenant KMS keys, database RLS,
+background reconciliation, retention job or external immutable checkpoint.
+No production readiness or regulatory certification is implied.

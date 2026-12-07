@@ -1,0 +1,39 @@
+# Testing and acceptance
+
+The legacy tests exercise actual local Ed25519 signatures, consent, revocation,
+audience/nonce/signature/expiry failures and replay. Platform tests use explicit
+Concordium protocol fixtures for evidence-binding logic. Those fixtures implement
+no ZK cryptography and must never be cited as Testnet evidence.
+
+Coverage includes tenant/subject/role isolation, token validation, exact
+statements/challenge, wrong-network/extra/stale evidence, ciphertext substitution,
+MCP permission/injection failures, A2A tasks/idempotency and disabled spending/live
+paths. PostgreSQL CAS integration uses a dedicated test URL; absent URL skips.
+
+Official MCP 2.3.0 client initialization, discovery and tool call pass locally;
+official A2A 0.3.22 validates discovery cards and exchanges send/poll messages
+through its JSON-RPC transport. These use ASGI HTTP against the real application
+logic, not mocked protocol responses. Deployed external peers remain untested.
+
+E2E starts isolated synthetic API 8001 and UI 3002; ignored `work/e2e` holds only
+test tokens/database. Desktop/mobile cases navigate all eight sections, check
+page errors/overflow, authenticate verifier, create request, reject policy without
+proof, switch holder, preview and enforce consent/wallet gates. A fictional
+registry identifier enables local protocol construction with live calls disabled.
+No fake wallet or successful ZK presentation is injected.
+
+## Mandatory live gates: not passed
+
+| Gate | Required evidence |
+| --- | --- |
+| Issuance | Four categories in a Testnet wallet with finalized registry transactions |
+| Genuine ZK | Wallet presentation accepted by official crypto verifier; exact statements and fresh block/time |
+| Negative paths | Modified proof, wrong challenge/issuer, replay, revoked/expired credential and wrong network rejected |
+| Registry | Four registrations, wallet ownership evidence, finality, current owner/status and card hash agreement |
+| Audit | Finalized exact randomized commitment event; no sensitive chain payload |
+| MCP/A2A | Independent clients exchanging authenticated tools/tasks with identity/tenant checks |
+| Deployment | PostgreSQL, container startup, migrations, TLS/auth/origins and hosting gRPC egress |
+
+All mandatory gates must pass before core acceptance. Optional x402 may remain
+disabled. Record genuine evidence without keys/randomness/real records. Builds
+and protocol fixtures alone do not satisfy these gates.
