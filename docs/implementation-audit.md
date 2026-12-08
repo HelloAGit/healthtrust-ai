@@ -2,6 +2,13 @@
 
 ## Production secrets redeployment — 8 December 2026
 
+At a subsequent explicit redeploy request, source `d7b35e9` was deployed as
+`dpl_FuduVkS7BhpyUNyJPyJsUigSaX5L` and reached Ready. The public readiness
+endpoint again returned enabled/configured/ready with provider connection
+untested and credential operations disabled. The operator was prompted to test
+an explanation privately in Agent Playground. No provider call was made by the
+agent and no secret values were read.
+
 At the operator's request, redeployed `fa89029` after both Production Secret
 variables were added. Vercel deployment `dpl_AbmjnQydY8UbDSQJFeAPJMTmbZNH` is
 Ready. Public explanation status now reports enabled/configured/ready; actual
