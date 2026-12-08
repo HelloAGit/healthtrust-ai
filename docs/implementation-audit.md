@@ -1,5 +1,19 @@
 # Implementation audit
 
+## Production secrets redeployment — 8 December 2026
+
+At the operator's request, redeployed `fa89029` after both Production Secret
+variables were added. Vercel deployment `dpl_AbmjnQydY8UbDSQJFeAPJMTmbZNH` is
+Ready. Public explanation status now reports enabled/configured/ready; actual
+provider connectivity remains untested. No secret values were read. Both
+desktop and mobile checks confirmed configuration readiness with zero console
+errors; invalid bearer tokens returned 401. The credential service still
+reports setup-required, live Testnet calls false and payments disabled.
+See [redeployment evidence](evidence/anthropic-secrets-redeployment.json).
+The operator can now enter their private explanation access token in Agent
+Playground to make the first authenticated inference. Core acceptance remains
+incomplete; no chain evidence was added.
+
 ## Optional Anthropic explanations — 8 December 2026
 
 Added an independently authenticated explanation endpoint and Agent Playground
