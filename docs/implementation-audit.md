@@ -23,6 +23,13 @@ Production build and TypeScript checks passed. On Windows, verification needed
 unsandboxed package junction creation, the installed browser cache path and a
 fresh ignored output directory with tracing off to avoid locked artifacts.
 
+Deployed source `06106ca` is Ready on Vercel. The public `/demo` completed the
+entire simulated journey at 1440×1000 and 390×844 with zero browser console
+errors; hosted health still reports setup-required. See
+[deployment evidence](evidence/credential-journey-deployment.json) and draft
+[PR #11](https://github.com/HelloAGit/healthtrust-ai/pull/11). No additional
+live Testnet acceptance evidence was generated.
+
 ## HTTPS deployment update — 7 December 2026
 
 User-authorized Vercel deployment completed for source commit `908cf8b`:
