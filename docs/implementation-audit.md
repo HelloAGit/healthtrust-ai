@@ -17,6 +17,13 @@ and per-user identity/shared quotas remain a multi-user rollout dependency.
 See [setup and limitations](anthropic-explanations.md). Core acceptance remains
 incomplete; no new on-chain evidence exists.
 
+Source `993e6a7` is deployed Ready on Vercel. Public status returned enabled
+but unconfigured, with provider connection untested. Desktop/mobile deployed
+checks confirmed the setup gate and zero browser console errors. Production
+secrets and an authenticated real inference remain the next dependency. See
+[deployment evidence](evidence/anthropic-explanations-deployment.json) and draft
+[PR #12](https://github.com/HelloAGit/healthtrust-ai/pull/12).
+
 ## Browser demo increment — 8 December 2026
 
 The credential journey now has role-specific dropdowns for authorised and

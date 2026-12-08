@@ -1,0 +1,33 @@
+{
+  "observed_date": "2026-12-08",
+  "source_commit": "993e6a7bef4953a32f471bee50ca7e7ab5829f13",
+  "provider": "Vercel",
+  "deployment_id": "dpl_4ysFzFCSZv6aqGozWG3Yg58giSQk",
+  "ready_state": "READY",
+  "target": "production",
+  "dashboard_url": "https://healthtrust-ai-nine.vercel.app/dashboard",
+  "pull_request": "https://github.com/HelloAGit/healthtrust-ai/pull/12",
+  "explanation_status": {
+    "http_status": 200,
+    "enabled": true,
+    "configured": false,
+    "ready": false,
+    "provider_connection": "untested"
+  },
+  "local_validation": {
+    "endpoint_unit_tests_passed": 17,
+    "desktop_mobile_e2e_passed": 20,
+    "typecheck": "passed",
+    "production_build": "passed",
+    "provider_success_cases": "explicit test stubs only"
+  },
+  "deployed_browser_checks": [
+    { "viewport": "1440x1000", "setup_gate": "passed", "console_errors": 0 },
+    { "viewport": "390x844", "setup_gate": "passed", "console_errors": 0 }
+  ],
+  "genuine_anthropic_calls": 0,
+  "next_dependency": "Operator configures Production Secret variables and redeploys, then performs an authenticated inference",
+  "live_testnet_operations_enabled": false,
+  "on_chain_evidence": [],
+  "core_acceptance": "incomplete"
+}
