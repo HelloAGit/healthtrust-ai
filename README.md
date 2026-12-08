@@ -15,9 +15,16 @@ encryption and identity are configured. The supplied Ethereum address is shown
 as an unverified external wallet; native signing requires a Concordium Testnet
 account. See [deployment evidence](docs/evidence/vercel-deployment.json).
 
+**Try the credential journey:** [Browser-only demo](https://healthtrust-ai-nine.vercel.app/demo).
+Choose synthetic Issuer, Holder and Verifier profiles to explore issuance,
+disclosure, consent and simulated results without an API connection. Access-denied
+options illustrate rejected actions. No signatures, ZK proofs or transactions
+are generated or verified in this mode.
+
 ## Available implementation
 
-- Eight-section light dashboard at `/dashboard`; original signed demo at `/demo`.
+- Eight-section light dashboard at `/dashboard`; browser simulation and separate
+  local signed API demo at `/demo`.
 - Modular API in `backend/healthtrust/`, preserving the legacy `backend/app.py`.
 - Signed access tokens, tenant/subject/role boundaries, encrypted records,
   optimistic concurrency, request bounds and process-local IP rate limiting.

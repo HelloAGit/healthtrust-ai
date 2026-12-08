@@ -4,9 +4,10 @@ Start the platform using README. Show Testnet labels and unconfirmed integration
 all eight sections, deterministic agents, human governance and disabled payments.
 Counts come from actual API data; no fabricated activity is seeded.
 
-Use preserved `/demo` on its separate legacy server for local signed issuance,
-full disclosure, consent and replay rejection. Say explicitly: signatures are
-not ZK proofs, and this sequence is not Testnet. Inspect platform OpenAPI, MCP
+Use `/demo` for the browser-only simulation described below. To exercise the
+preserved local signed demo, select Local API mode and run its separate legacy
+server. Say explicitly: signatures are not ZK proofs, and this sequence is not
+Testnet. Inspect platform OpenAPI, MCP
 tools and A2A cards. Show audit commitments as unanchored until readback exists.
 
 After provisioning: draft as issuer, switch to targeted holder, connect Testnet
@@ -21,3 +22,22 @@ randomized commitment and independently read its exact chain event.
 If wallet, issuer, MCP or node is unavailable, show the error and limitation.
 Never substitute fixtures in a live-labelled recording. Do not call the project
 complete while gates remain open. Screenshots must exclude tokens and secrets.
+
+## Browser-only credential journey
+
+Open `/demo` and keep **Browser simulation** selected. The Issuer token,
+Holder token and Verifier token dropdowns each offer an authorised synthetic
+role, an access-denied example and an empty selection. These choices are demo
+profiles, not authentication tokens, and grant no API access.
+
+With authorised roles selected: Issue credential → View wallet → Create request
+→ Preview claims → Approve sharing → Verify. The result explicitly identifies
+browser simulation and says cryptographic verification was not performed.
+Verify again to demonstrate replay rejection. Choose an access-denied role to
+demonstrate a rejected action. Changing roles, switching modes or clicking Reset
+journey clears the journey; reloading also discards its in-memory data.
+
+This demonstration needs no backend, wallet, secrets or persistent storage. It
+does not issue signed credentials, generate ZK proofs or submit transactions.
+The separate Local API mode preserves custom token inputs for the existing
+local signature demo. Hosted legacy API routes remain blocked.

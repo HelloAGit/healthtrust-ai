@@ -39,8 +39,10 @@ export default function Dashboard() {
 
   useEffect(() => {
     const controller = new AbortController();
-    fetch(`${api}/health`, { signal: controller.signal, cache: "no-store" }).then(r => r.json()).then(data => {
+    fetch(`${api}/health`, { signal: controller.signal, cache: "no-store" }).then(async r => {
+      const data = await r.json();
       if (data.mode === "setup-required") setSetupNotice(data.notice || "Hosted API configuration is required.");
+      else if (!r.ok) throw new Error("Health check failed");
     }).catch(() => { if (!controller.signal.aborted) setSetupNotice("API is not connected. Credential operations remain unavailable."); });
     return () => controller.abort();
   }, []);
@@ -85,7 +87,7 @@ export default function Dashboard() {
       <main className="workspace-main">
         <div className="workspace-heading"><div><div className="overline">WORKFORCE CREDENTIAL OPERATIONS</div><h1>{tab}</h1><p>{tab === "Overview" ? "A clear view of credentials, proof requests and the evidence behind them." : "Synthetic credentials. Explicit consent. Evidence you can inspect."}</p></div><span className="environment">Development workspace</span></div>
         <div className="notice-strip"><span>ⓘ</span><div><strong>Evidence before assurance.</strong> Live verification requires a wallet-generated proof and Testnet readback. Technical checks always leave workforce decisions to people.</div></div>
-        {setupNotice && <div className="feedback" role="status">{setupNotice}</div>}
+        {setupNotice && <div className="feedback" role="status">{setupNotice} <Link href="/demo">Try the browser-only synthetic credential journey</Link> — no API connection needed.</div>}
         {expectedWallet && <div className="notice-strip">Configured Testnet operator: <code>{expectedWallet}</code> · Public address only; wallet control is checked when signing.</div>}
         {externalEthereum && <div className="notice-strip wallet-profile"><div><strong>External Ethereum wallet</strong><code>{externalEthereum}</code><span>Ownership unverified. A separate Concordium Testnet account is required for native signing; CIS-8 linking requires proof of control.</span></div></div>}
         <section className="session-bar" aria-label="API session"><label>Access token<input type="password" autoComplete="off" placeholder="Paste a local role token or configured IdP token" value={token} onChange={e => { setToken(e.target.value); setOverview(null); setPreview(null); setAudits([]); setResult(null); }}/></label><button disabled={busy || !token || Boolean(setupNotice)} onClick={() => run(refresh)}>Load workspace</button><span>{overview ? `${overview.subject} · ${overview.roles.join(", ")}` : "No authenticated session"}</span></section>

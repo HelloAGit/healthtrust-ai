@@ -1,5 +1,28 @@
 # Implementation audit
 
+## Browser demo increment — 8 December 2026
+
+The credential journey now has role-specific dropdowns for authorised and
+access-denied synthetic examples. Browser simulation runs independently of the
+API and explicitly reports no cryptographic verification or chain evidence.
+It requires preview and explicit approval before its simulated result, rejects
+request replay and clears state on role/mode changes or reset. Custom local API
+tokens remain in a separate mode; hosted authentication is not bypassed.
+
+The existing production `/api/backend/health` returned HTTP 200 with
+`mode=setup-required` during this increment. PostgreSQL, encryption and identity
+configuration remain absent. A dashboard connection failure now links to the
+independent browser demo; this does not enable live credential operations.
+Core live Testnet acceptance remains incomplete. Next dependency: provision the
+documented managed database, encryption and identity settings, then the issuer.
+
+Validation: 14 desktop/mobile Playwright tests passed, including a complete
+browser journey with backend requests blocked, role denials, consent gates,
+replay rejection, reset, mode separation and the preserved platform tests.
+Production build and TypeScript checks passed. On Windows, verification needed
+unsandboxed package junction creation, the installed browser cache path and a
+fresh ignored output directory with tracing off to avoid locked artifacts.
+
 ## HTTPS deployment update — 7 December 2026
 
 User-authorized Vercel deployment completed for source commit `908cf8b`:

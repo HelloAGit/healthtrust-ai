@@ -1,5 +1,15 @@
 # Testing and acceptance
 
+## Browser-only journey checks
+
+The Playwright suite includes `/demo` on desktop and mobile: role selection,
+access denials, synthetic issuance and wallet view, disclosure preview, explicit
+consent, simulated result, replay rejection, reset and Local API mode separation.
+Backend requests are blocked in the complete simulation test to prove it works
+independently. The dashboard API-failure test follows its browser-demo link.
+The 8 December 2026 run passed all 14 desktop/mobile tests. Simulation tests do
+not satisfy any live cryptographic or Testnet acceptance gate.
+
 The legacy tests exercise actual local Ed25519 signatures, consent, revocation,
 audience/nonce/signature/expiry failures and replay. Platform tests use explicit
 Concordium protocol fixtures for evidence-binding logic. Those fixtures implement
