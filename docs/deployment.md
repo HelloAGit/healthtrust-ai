@@ -101,3 +101,12 @@ manual: synthetic-Testnet confirmation, protected `staging` environment, backend
 tests, then `RENDER_DEPLOY_HOOK` secret. Configure that hook for the reviewed
 branch. A hook starts deployment, not proof of success. Vercel can provide PR
 previews through its own integration. No deployment was performed here.
+
+## Optional Anthropic explanations
+
+Follow [the Anthropic setup instructions](anthropic-explanations.md) for the
+Production Secret variables `ANTHROPIC_API_KEY` and
+`AI_EXPLANATIONS_ACCESS_TOKEN`, plus the feature flag and server model setting.
+Redeploy after saving. Readiness is distinct from a successful provider call;
+without secrets the panel remains disabled. No database or issuer setting is
+replaced by these AI settings, and `ENABLE_LIVE_TESTNET` remains false.

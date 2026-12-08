@@ -1,5 +1,22 @@
 # Implementation audit
 
+## Optional Anthropic explanations — 8 December 2026
+
+Added an independently authenticated explanation endpoint and Agent Playground
+panel for the four agents. Only fixed fictional scenarios reach Anthropic, with
+no tools, records, credentials, signing keys or caller-supplied prompts. Output
+is advisory plain text and cannot alter deterministic checks. Configuration and
+successful inference are shown separately. Testnet operations remain gated.
+
+Validation: 17 endpoint-boundary unit tests and 20 desktop/mobile E2E tests
+passed, along with TypeScript and the production build. Success cases in tests
+use explicit provider stubs; no genuine Anthropic call has been made. Real
+inference requires the operator's Production Secret variables and redeployment.
+Per-instance quotas are not a global spending cap; provider budgets are required
+and per-user identity/shared quotas remain a multi-user rollout dependency.
+See [setup and limitations](anthropic-explanations.md). Core acceptance remains
+incomplete; no new on-chain evidence exists.
+
 ## Browser demo increment — 8 December 2026
 
 The credential journey now has role-specific dropdowns for authorised and

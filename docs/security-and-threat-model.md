@@ -40,3 +40,19 @@ Dependency audits are point-in-time observations, not security certification.
 Incident response: disable live calls, stop issuance, revoke tokens at the IdP,
 isolate compromised services, preserve encrypted evidence/checkpoints, rotate
 keys through a reviewed recovery plan and require human sign-off before reopening.
+
+## Anthropic explanation controls
+
+The explanation endpoint requires a distinct random bearer token, checked using
+a timing-safe digest comparison. It accepts enumerated scenarios only and
+rejects extra fields, oversized streams and foreign browser origins. No user
+records or arbitrary prompts reach the model; it has no tools. Output is plain
+text and cannot change verification, policy, permissions or consent. Server-only
+API keys never appear in client configuration, model prompts or error responses.
+The owner token is memory-only in the browser and must not be shared publicly.
+
+Per-instance concurrency/cooldown/hourly limits, bounded output, a timeout and
+disabled retries limit individual requests; they are not a distributed spending
+cap. Configure provider budgets/rate limits. Multi-user access needs per-user
+identity and durable shared quotas. Production credential authentication and
+storage requirements are not relaxed by enabling this isolated demonstration.

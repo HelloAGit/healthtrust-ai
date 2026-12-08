@@ -1,5 +1,15 @@
 # Testing and acceptance
 
+## Anthropic explanation checks
+
+Run `cd frontend && npm run test:unit` for 17 browser-independent endpoint
+boundary tests. Run `npm run test:e2e` for 20 desktop/mobile checks including
+readiness, bearer failure, mocked advisory output, literal HTML rendering and
+scenario reset. The local E2E server forces AI off and successful UI cases use
+explicit mocks. CI runs the unit suite before typecheck/build. These checks do
+not establish live provider connectivity; record a genuine call after secure
+secret configuration and redeployment. See [setup](anthropic-explanations.md).
+
 ## Browser-only journey checks
 
 The Playwright suite includes `/demo` on desktop and mobile: role selection,
