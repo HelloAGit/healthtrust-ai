@@ -45,3 +45,13 @@ external transaction; uncertain outcomes require reconciliation, never auto-retr
 Remaining limits: no distributed limiter, tenant KMS keys, database RLS,
 background reconciliation, retention job or external immutable checkpoint.
 No production readiness or regulatory certification is implied.
+
+## Optional Anthropic explanation boundary
+
+The Next.js `/api/ai/explain` handler provides an independent advisory layer in
+Agent Playground. A separate bearer secret authorizes only fixed synthetic
+scenario explanations. It cannot read tenant records, call the FastAPI agents,
+invoke tools, reach wallets or update deterministic outcomes. Anthropic sees
+only server-defined synthetic facts and the chosen agent role. The API key is
+used only in the server-to-provider authentication header. See
+[configuration and limits](anthropic-explanations.md). Live Testnet remains gated.

@@ -21,6 +21,12 @@ disclosure, consent and simulated results without an API connection. Access-deni
 options illustrate rejected actions. No signatures, ZK proofs or transactions
 are generated or verified in this mode.
 
+**Optional live AI:** Agent Playground includes authenticated Anthropic
+explanations of fixed synthetic scenarios. Configure server-only secrets using
+[these instructions](docs/anthropic-explanations.md). AI text is advisory and
+never grants verification success or enables Testnet operations. A provider
+connection is unverified until an actual Anthropic request succeeds.
+
 ## Available implementation
 
 - Eight-section light dashboard at `/dashboard`; browser simulation and separate

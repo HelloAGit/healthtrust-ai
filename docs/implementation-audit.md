@@ -1,5 +1,66 @@
 # Implementation audit
 
+## User-confirmed Anthropic inference — 8 December 2026
+
+The operator supplied the successful Verification explanation shown in Agent
+Playground: model `claude-haiku-5-5`, 291 input tokens and 249 output tokens.
+It correctly described the fixed no-proof scenario as insufficient evidence,
+kept human review required and labelled its response advisory. This is
+user-reported live inference evidence, not an independently inspected provider
+request or a cryptographically verified credential. The other three agent
+explanation roles have not been independently demonstrated live.
+
+No secrets were shared or read, and no new Testnet evidence was provided. The
+AI explanation activation is user-confirmed; credential operations still depend
+on hosted database, encryption, identity and issuer provisioning. Core
+acceptance remains incomplete. Earlier untested statuses below describe the
+deployment checks before this user test.
+
+## Production secrets redeployment — 8 December 2026
+
+At a subsequent explicit redeploy request, source `d7b35e9` was deployed as
+`dpl_FuduVkS7BhpyUNyJPyJsUigSaX5L` and reached Ready. The public readiness
+endpoint again returned enabled/configured/ready with provider connection
+untested and credential operations disabled. The operator was prompted to test
+an explanation privately in Agent Playground. No provider call was made by the
+agent and no secret values were read.
+
+At the operator's request, redeployed `fa89029` after both Production Secret
+variables were added. Vercel deployment `dpl_AbmjnQydY8UbDSQJFeAPJMTmbZNH` is
+Ready. Public explanation status now reports enabled/configured/ready; actual
+provider connectivity remains untested. No secret values were read. Both
+desktop and mobile checks confirmed configuration readiness with zero console
+errors; invalid bearer tokens returned 401. The credential service still
+reports setup-required, live Testnet calls false and payments disabled.
+See [redeployment evidence](evidence/anthropic-secrets-redeployment.json).
+The operator can now enter their private explanation access token in Agent
+Playground to make the first authenticated inference. Core acceptance remains
+incomplete; no chain evidence was added.
+
+## Optional Anthropic explanations — 8 December 2026
+
+Added an independently authenticated explanation endpoint and Agent Playground
+panel for the four agents. Only fixed fictional scenarios reach Anthropic, with
+no tools, records, credentials, signing keys or caller-supplied prompts. Output
+is advisory plain text and cannot alter deterministic checks. Configuration and
+successful inference are shown separately. Testnet operations remain gated.
+
+Validation: 17 endpoint-boundary unit tests and 20 desktop/mobile E2E tests
+passed, along with TypeScript and the production build. Success cases in tests
+use explicit provider stubs; no genuine Anthropic call has been made. Real
+inference requires the operator's Production Secret variables and redeployment.
+Per-instance quotas are not a global spending cap; provider budgets are required
+and per-user identity/shared quotas remain a multi-user rollout dependency.
+See [setup and limitations](anthropic-explanations.md). Core acceptance remains
+incomplete; no new on-chain evidence exists.
+
+Source `993e6a7` is deployed Ready on Vercel. Public status returned enabled
+but unconfigured, with provider connection untested. Desktop/mobile deployed
+checks confirmed the setup gate and zero browser console errors. Production
+secrets and an authenticated real inference remain the next dependency. See
+[deployment evidence](evidence/anthropic-explanations-deployment.json) and draft
+[PR #12](https://github.com/HelloAGit/healthtrust-ai/pull/12).
+
 ## Browser demo increment — 8 December 2026
 
 The credential journey now has role-specific dropdowns for authorised and
