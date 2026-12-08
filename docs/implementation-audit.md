@@ -1,5 +1,21 @@
 # Implementation audit
 
+## User-confirmed Anthropic inference — 8 December 2026
+
+The operator supplied the successful Verification explanation shown in Agent
+Playground: model `claude-haiku-5-5`, 291 input tokens and 249 output tokens.
+It correctly described the fixed no-proof scenario as insufficient evidence,
+kept human review required and labelled its response advisory. This is
+user-reported live inference evidence, not an independently inspected provider
+request or a cryptographically verified credential. The other three agent
+explanation roles have not been independently demonstrated live.
+
+No secrets were shared or read, and no new Testnet evidence was provided. The
+AI explanation activation is user-confirmed; credential operations still depend
+on hosted database, encryption, identity and issuer provisioning. Core
+acceptance remains incomplete. Earlier untested statuses below describe the
+deployment checks before this user test.
+
 ## Production secrets redeployment — 8 December 2026
 
 At a subsequent explicit redeploy request, source `d7b35e9` was deployed as
