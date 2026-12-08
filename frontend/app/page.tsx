@@ -15,7 +15,7 @@ export default function Home() {
         <article><h2>Review</h2><p>The holder reviews exact proof statements and consents through their wallet.</p></article>
         <article><h2>Inspect evidence</h2><p>Require cryptographic verification, fresh status and request binding before reporting success.</p></article>
       </section>
-      <aside><strong>Synthetic data only. Core acceptance is incomplete.</strong> Live Testnet issuance, wallet-generated ZK proofs, agent registration and anchoring still require provisioning and genuine evidence. Local signatures and protocol fixtures are not ZK proofs. Human workforce review is always required. <Link href="/demo">Open the preserved local signature demo.</Link></aside>
+      <aside><strong>Synthetic data only. Core acceptance is incomplete.</strong> Live Testnet issuance, wallet-generated ZK proofs, agent registration and anchoring still require provisioning and genuine evidence. Local signatures and protocol fixtures are not ZK proofs. Human workforce review is always required. <Link href="/demo">Try the browser-only credential journey — no API required.</Link></aside>
     </main>
   );
 }

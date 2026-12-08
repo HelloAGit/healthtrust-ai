@@ -20,6 +20,7 @@ button:disabled { opacity: .45; cursor: not-allowed; }
 button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid #d39b27; outline-offset: 3px; }
 .actions { display: flex; flex-wrap: wrap; gap: 10px; }
 label { text-transform: capitalize; font-weight: 700; font-size: .9rem; }
-input { display: block; width: 100%; padding: 10px; margin-top: 8px; border: 1px solid #9ab4a9; border-radius: 6px; font: inherit; }
+input, select { display: block; width: 100%; padding: 10px; margin-top: 8px; border: 1px solid #9ab4a9; border-radius: 6px; font: inherit; background: white; color: #173231; }
+select:focus-visible { outline: 3px solid #d39b27; outline-offset: 3px; }
 pre { overflow: auto; background: #f0f5f2; padding: 15px; border-radius: 6px; }
 .error { color: #a32d22; font-weight: 700; }
