@@ -1,5 +1,15 @@
 # Honest demonstration
 
+## Optional real connection segment
+
+Show Connect CCD wallet, unlock Wallet for Web on Testnet and approve Connect.
+Show the public address and explain: "This is a real wallet-reported connection;
+the credential journey remains synthetic. We have not signed, verified a
+credential or sent a transaction." If the extension is unavailable, show its
+installation guidance or use Simulate wallet connection, explicitly as a local
+illustration. Do not claim a mocked connection as live evidence.
+See [wallet demo guide](live-wallet-demo.md).
+
 Start the platform using README. Show Testnet labels and unconfirmed integrations,
 all eight sections, deterministic agents, human governance and disabled payments.
 In Live Testnet mode, counts come from authenticated API data. The default Synthetic demo has separately labelled browser-only records and actions.

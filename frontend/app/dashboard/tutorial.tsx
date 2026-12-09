@@ -17,7 +17,7 @@ export default function Tutorial({ onNavigate, demo = false }: { onNavigate: (ta
   const demoSteps = [
     { ...steps[0], description: "Load workspace or Create draft in Credential Studio. Add a fictional draft to the demo wallet, then preview and explicitly approve an illustrated disclosure.", action: "Open Credential Studio", target: "Credential Studio" },
     { ...steps[1], description: "In the demo Agent Playground, run a structured local task or generate a static explanation. No token, model request, MCP service or A2A peer is used.", tip: "For actual Anthropic explanations, switch Workspace mode to Live Testnet and use your private explanation token." },
-    { ...steps[2], description: "Use Simulate wallet connection in the header to inspect a local example. Live Testnet mode is separate and uses the real browser wallet.", tip: "A simulated wallet is not a connected account or an ownership proof." },
+    { ...steps[2], description: "Use Connect CCD wallet to approve public account access in Wallet for Web on Testnet. For an offline example, use Simulate wallet connection in the role toolbar.", tip: "A real connection does not change demo actions into live operations, verify ownership or sign a transaction." },
     { ...steps[3], description: "Explore registry preparation, audit examples and payment controls with fictional credits. Each button produces a labelled local result.", tip: "Live credential issuance and proof verification still require the documented database, identity and issuer setup." },
   ];
   const step = demo ? demoSteps[active] : steps[active];

@@ -1,8 +1,17 @@
 # Testing and acceptance
 
+## Read-only wallet connector — 9 December 2026
+
+39 unit and 56 desktop/mobile E2E tests pass. Wallet tests use an injected mock
+provider and cover approval, checksums, wrong network, locked/missing extension,
+rejection, account selection, copying, cancellation, late replies, lifecycle
+invalidation and listener cleanup. Signing and proof call counters remain zero.
+No genuine user extension connection or account ownership is established by
+these tests. Production build and TypeScript checks pass.
+
 ## Interactive dashboard demonstration
 
-The current frontend suite passes **31 unit tests and 40 desktop/mobile E2E
+The current frontend suite passes **39 unit tests and 56 desktop/mobile E2E
 checks**. Default demo tests block all `/api/*` requests and still complete
 loading, draft creation, wallet illustration, explicit consent and simulated
 review. Registry/card, all four local tasks, governance, audit/anchor examples,

@@ -1,5 +1,21 @@
 # Implementation audit
 
+## Easy read-only Testnet connection — 9 December 2026
+
+Connect CCD wallet is available in the default synthetic dashboard. Public
+account approval uses the official wallet API, Testnet genesis checks and
+address checksum validation. Missing/locked extension, rejected approval,
+network changes, multiple approved accounts, cancellation and listener cleanup
+have explicit handling. A short in-app guide explains desktop extension setup,
+public address sharing, saved permissions and the remaining live dependencies.
+
+Validation: 39 unit tests, 56 desktop/mobile E2E tests, TypeScript and production
+build pass. Wallet approval tests are mocks, not genuine user-wallet evidence.
+No new live signing, ownership proof, issuance, ZK verification, registration,
+anchor or payment evidence was obtained. Core acceptance remains incomplete.
+Next dependency: user approves a real Testnet connection in a supported desktop
+browser; live credentials still need database/encryption/identity and issuer setup.
+
 ## Interactive synthetic dashboard — 9 December 2026
 
 The dashboard now defaults to an isolated Synthetic demo component. Load

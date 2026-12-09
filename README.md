@@ -1,5 +1,10 @@
 # HealthTrust AI
 
+**Easy Testnet connection:** Use **Connect CCD wallet** in the default dashboard.
+Install and unlock Concordium Wallet for Web in a supported desktop browser,
+select Testnet and approve Connect. This shares public account access only;
+demo actions remain simulated. See the [wallet demo guide](docs/live-wallet-demo.md).
+
 Synthetic healthcare workforce credential research using Next.js, TypeScript,
 FastAPI, encrypted PostgreSQL records and Concordium **Testnet**.
 

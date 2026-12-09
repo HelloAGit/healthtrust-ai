@@ -1,5 +1,21 @@
 # Concordium Testnet integration
 
+## Optional read-only demo wallet connection
+
+The default dashboard can connect a visitor's real Testnet account separately
+from its synthetic model. It lazily detects the official provider on click and
+uses `requestAccounts()`. It checks Testnet before and after approval and after
+reading the selected account. Only checksum-valid wallet-approved addresses
+can be selected. This read-only connector does not require the configured
+operator account and grants no authentication or ownership proof.
+
+Account/network/disconnect events invalidate the display. Cancellation, timeout
+and unmount invalidate late replies and listeners are removed. Public addresses
+stay in component memory; they are not sent to the app API or Anthropic. No
+balance query, signing, proof or transaction call is made. Local clearing does
+not revoke the extension's saved Connected sites permission. Live credential,
+operator and evidence gates remain separate. See [wallet demo guide](live-wallet-demo.md).
+
 The operator's native Testnet account is now configured through
 `NEXT_PUBLIC_CONCORDIUM_OPERATOR_ADDRESS` in Vercel Production and Preview.
 Its SDK checksum and account existence at a finalized Testnet block were checked

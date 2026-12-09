@@ -6,6 +6,7 @@ import { credentialCategories } from "../../lib/analytics";
 import { AnalyticsPanel, PolicyLab, ReadinessPanel } from "./insights";
 import Tutorial from "./tutorial";
 import "./demo-workspace.css";
+import { useDemoWalletConnection, WalletConnectionPanel } from "./wallet-connection";
 
 const tabs = ["Overview", "Analytics", "Credential Studio", "Proof Requests", "Agent Registry", "Agent Playground", "Governance Centre", "Audit Explorer", "Payments", "Tutorial"] as const;
 type Tab = typeof tabs[number];
@@ -14,6 +15,7 @@ type Result = ReturnType<DashboardDemo["execute"]>;
 const agents = ["credential", "verification", "compliance", "audit"];
 
 export default function DemoWorkspace() {
+  const liveConnection = useDemoWalletConnection();
   const demo = useRef<DashboardDemo | null>(null);
   const response = useRef<HTMLElement | null>(null);
   const [tab, setTab] = useState<Tab>("Overview");
@@ -58,10 +60,11 @@ export default function DemoWorkspace() {
 
   return <div className="workspace demo-workspace">
     <nav className="sidebar" aria-label="Workspace navigation"><Link href="/" className="wordmark"><span className="brand-mark">H<span>+</span></span><span>HealthTrust<span className="brand-sub">SYNTHETIC DEMO</span></span></Link><div className="tenant-label">WORKSPACE</div><div className="tenant-name">Synthetic demonstration<small>Browser-only · no API required</small></div><div className="nav-items">{tabs.map((name, i) => <button key={name} aria-current={tab === name ? "page" : undefined} onClick={() => navigate(name)}><span className="nav-index" aria-hidden="true">{["◫", "◴", "▤", "◇", "⊞", "⌘", "⚙", "◷", "▱", "?"][i]}</span>{name}</button>)}</div><div className="sidebar-footer"><strong>Demo actions stay local</strong><small>No signatures, proofs or payments</small><Link href="/demo">Open the step-by-step journey ↗</Link></div></nav>
-    <div className="workspace-body"><div className="topbar"><span>HealthTrust / <strong>{tab}</strong></span><div className="topbar-actions"><span className="network-tag">BROWSER DEMO</span><button className="quiet" onClick={() => act("wallet-connect")}>{snapshot?.wallet_illustrated ? "Demo wallet illustrated" : "Simulate wallet connection"}</button></div></div><main className="workspace-main">
+    <div className="workspace-body"><div className="topbar"><span>HealthTrust / <strong>{tab}</strong></span><div className="topbar-actions"><span className="network-tag">BROWSER DEMO</span><button disabled={liveConnection.status === "connecting"} onClick={liveConnection.connect}>{liveConnection.status === "connected" ? "CCD wallet connected" : liveConnection.status === "connecting" ? "Approve in wallet…" : "Connect CCD wallet"}</button></div></div><main className="workspace-main">
       <div className="workspace-heading"><div><div className="overline">INTERACTIVE SYNTHETIC WORKSPACE</div><h1>{tab}</h1><p>Press a button to explore its result. Demo actions load sample records automatically.</p></div><span className="source-pill sample">SIMULATED · NOT LIVE</span></div>
       <div className="notice-strip"><span>ⓘ</span><div><strong>All credential actions on this page are demonstrations.</strong> Fixed fictional data stays in browser memory. No real credential, ZK proof, registration, transaction or payment is created. Switch Workspace mode for live integrations.</div></div>
-      <section className="session-bar demo-session" aria-label="Demo session"><label>Demo role profile<select aria-label="Demo role profile" value={profile} onChange={e => { const next = e.target.value as DemoProfile; setProfile(next); demo.current?.setProfile(next); setSnapshot(demo.current?.snapshot() ?? null); setPreviewId(""); setConsent(false); setResult(null); setError(""); }}>{demoProfiles.map(value => <option key={value} value={value}>{value === "operator" ? "Guided operator — all demo roles" : `Synthetic ${value}`}</option>)}</select></label><button onClick={() => act("load")}>Load workspace</button><button className="quiet" onClick={reset}>Reset demo</button><span>{snapshot ? `${rows.length} synthetic credentials · ${requests.length} demo requests` : "No token needed"}</span></section>
+      <WalletConnectionPanel connection={liveConnection}/>
+      <section className="session-bar demo-session" aria-label="Demo session"><label>Demo role profile<select aria-label="Demo role profile" value={profile} onChange={e => { const next = e.target.value as DemoProfile; setProfile(next); demo.current?.setProfile(next); setSnapshot(demo.current?.snapshot() ?? null); setPreviewId(""); setConsent(false); setResult(null); setError(""); }}>{demoProfiles.map(value => <option key={value} value={value}>{value === "operator" ? "Guided operator — all demo roles" : `Synthetic ${value}`}</option>)}</select></label><button onClick={() => act("load")}>Load workspace</button><button className="quiet" onClick={reset}>Reset demo</button><button className="quiet" onClick={() => act("wallet-connect")}>Simulate wallet connection</button><span>{snapshot ? `${rows.length} synthetic credentials · ${requests.length} demo requests` : "No token needed"}</span></section>
       {error && <div className="feedback error" role="alert">{error}</div>}
       {result && <div className="feedback demo-result-notice" role="status"><div><strong>Demo result ready.</strong><p>{notice}</p></div><button className="quiet" onClick={() => response.current?.scrollIntoView({ behavior: "auto", block: "start" })}>View result ↓</button></div>}
 
