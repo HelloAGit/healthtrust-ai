@@ -1,5 +1,12 @@
 # Concordium Testnet integration
 
+The operator's native Testnet account is now configured through
+`NEXT_PUBLIC_CONCORDIUM_OPERATOR_ADDRESS` in Vercel Production and Preview.
+Its SDK checksum and account existence at a finalized Testnet block were checked
+on 9 December 2026; see [public wallet evidence](evidence/concordium-wallet-profile.json).
+Ownership remains unverified. Connecting that selected account is separate from
+API authentication, issuer provisioning and credential verification.
+
 Live calls default to disabled. Wallet operations compare selected genesis hash
 with Testnet `4221332d34e1694168c2a0c0b3fd0f273809612cb13d000d5c2e00e85f50f796`
 (Concordium web-sdk 12.1.0), again immediately before signing.
