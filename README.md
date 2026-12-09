@@ -9,7 +9,12 @@ anchoring. See the [implementation audit](docs/implementation-audit.md).
 HealthTrust does not make employment, professional eligibility or clinical decisions.
 
 **HTTPS workspace:** [healthtrust-ai-nine.vercel.app/dashboard](https://healthtrust-ai-nine.vercel.app/dashboard).
-The frontend and private FastAPI service are deployed on Vercel. Credential
+The dashboard opens in **Synthetic demo** mode: Load workspace, Create draft,
+wallet illustrations, consent, agent tasks, registry/audit examples and payment
+controls produce browser-only results without tokens or API setup. Use the
+Workspace mode selector for **Live Testnet** and real Anthropic explanations.
+
+The frontend and private FastAPI service are deployed on Vercel. Live credential
 operations remain in explicit setup-required mode until hosted PostgreSQL,
 encryption and identity are configured. The supplied Ethereum address is shown
 as an unverified external wallet; native signing requires a Concordium Testnet
@@ -21,7 +26,7 @@ disclosure, consent and simulated results without an API connection. Access-deni
 options illustrate rejected actions. No signatures, ZK proofs or transactions
 are generated or verified in this mode.
 
-**Optional live AI:** Agent Playground includes authenticated Anthropic
+**Optional live AI:** In Live Testnet mode, Agent Playground includes authenticated Anthropic
 explanations of fixed synthetic scenarios. Configure server-only secrets using
 [these instructions](docs/anthropic-explanations.md). AI text is advisory and
 never grants verification success or enables Testnet operations. A provider

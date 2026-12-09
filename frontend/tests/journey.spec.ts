@@ -1,8 +1,10 @@
+import { openLiveMode } from "./live-mode";
 import { test, expect } from "@playwright/test";
 
 test("an unavailable live API offers a working browser demo", async ({ page }) => {
   await page.route("**/api/backend/health", route => route.abort());
   await page.goto("/dashboard");
+  await openLiveMode(page);
   await expect(page.getByRole("status")).toContainText("API is not connected");
   await page.getByRole("link", { name: "Try the browser-only synthetic credential journey" }).click();
   await page.getByRole("button", { name: "Issue credential" }).click();

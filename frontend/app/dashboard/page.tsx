@@ -7,6 +7,7 @@ import "./workspace.css";
 import AgentExplanation from "./agent-explanation";
 import { AnalyticsPanel, PolicyLab, ReadinessPanel } from "./insights";
 import Tutorial from "./tutorial";
+import DemoWorkspace from "./demo-workspace";
 
 const api = process.env.NEXT_PUBLIC_API_URL || "/api/backend";
 const expectedWallet = process.env.NEXT_PUBLIC_CONCORDIUM_OPERATOR_ADDRESS || "";
@@ -19,6 +20,12 @@ type Overview = { tenant: string; subject: string; roles: string[]; credentials:
 type Audit = { id: string; commitment: string; action: string; timestamp: number; anchor: unknown };
 
 export default function Dashboard() {
+  const [mode, setMode] = useState<"demo" | "live">("demo");
+  const [liveBusy, setLiveBusy] = useState(false);
+  return <><section className="workspace-mode-switch" aria-label="Workspace mode selection"><label>Workspace mode<select aria-label="Workspace mode" disabled={liveBusy} value={mode} onChange={event => setMode(event.target.value as "demo" | "live")}><option value="demo">Synthetic demo — no setup required</option><option value="live">Live Testnet — authenticated integrations</option></select></label><p>{mode === "demo" ? "All workspace actions are local illustrations. Use Load workspace or Create draft to begin." : "Real integrations retain authentication, wallet approval and evidence checks. Synthetic healthcare claims only."}</p></section>{mode === "demo" ? <DemoWorkspace/> : <LiveDashboard onBusyChange={setLiveBusy}/>}</>;
+}
+
+function LiveDashboard({ onBusyChange }: { onBusyChange: (value: boolean) => void }) {
   const [tab, setTab] = useState<(typeof tabs)[number]>("Overview");
   const [token, setToken] = useState("");
   const [overview, setOverview] = useState<Overview | null>(null);
@@ -40,6 +47,7 @@ export default function Dashboard() {
   const [busy, setBusy] = useState(false);
   const [setupNotice, setSetupNotice] = useState("");
   const [apiConfigured, setApiConfigured] = useState(false);
+  useEffect(() => { onBusyChange(busy); }, [busy, onBusyChange]);
 
   useEffect(() => {
     const controller = new AbortController();

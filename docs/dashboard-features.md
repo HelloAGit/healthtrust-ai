@@ -4,6 +4,37 @@ Open the [HealthTrust dashboard](https://healthtrust-ai-nine.vercel.app/dashboar
 The Overview includes a chart preview and a quick-tutorial entry point. Analytics
 and Tutorial also have dedicated navigation entries.
 
+## Working synthetic workspace
+
+The dashboard defaults to **Synthetic demo** in the Workspace mode selector.
+Choose the guided operator profile to try every role's actions, then press
+**Load workspace** for four fictional drafts. **Create draft** in Credential
+Studio also works immediately; loading first is not required.
+
+1. Select a category and create a draft. Add it to the demo wallet and inspect
+   its status. No actual credential is issued and no finality is confirmed.
+2. In Proof Requests, create or preview a demo request. Tick the explicit
+   disclosure checkbox, then simulate a presentation using a matching wallet
+   entry. Policy evaluation distinguishes the illustrated workflow from genuine
+   verification; cryptographic checks remain not performed.
+3. Registry examples show cards, illustrative MCP capabilities, preparation and
+   simulated registration status. Agent Playground runs all four local task
+   examples and a static explanation without contacting an LLM or A2A peer.
+4. Audit Explorer loads synthetic event references and anchor examples. These
+   references are not cryptographic commitments or confirmed transactions.
+5. Payments demonstrates fictional credits: recipient restrictions, a two-credit
+   request limit, a five-credit browser-session budget, explicit approval and
+   idempotent simulated receipts. No CCD, token or money is transferred.
+
+Results have a visible summary and a **View result** shortcut to labelled JSON.
+Other demo profiles show role-denied examples. Reset restores the guided profile
+and initial records. Mode switches and reloads discard browser demo state.
+Real personal and clinical data cannot be entered into these fixed scenarios.
+
+**Live Testnet** is a separate component with the original API authentication,
+wallet signing, issuer, consent and evidence gates. It does not accept a demo
+role as an authenticated identity. Live operations still require provisioning.
+
 ## Analytics
 
 Three colourful charts show credential categories, request states and issuance
@@ -16,6 +47,9 @@ stages. Source labels are always visible:
   loaded API session. This option is unavailable without an authenticated
   workspace. Records are not a network-wide view, and historical checks do not
   establish current eligibility. Reload the workspace to refresh the snapshot.
+- **Demo workspace snapshot:** the synthetic records created by your local demo
+  actions. It grants no authentication and cannot represent a real verified
+  proof or finalized transaction. Its CSV source is `browser demo workspace`.
 
 Filter by category, order bars by count, inspect the accessible data table or
 export aggregate CSV. Exports contain only fixed chart labels, counts and their

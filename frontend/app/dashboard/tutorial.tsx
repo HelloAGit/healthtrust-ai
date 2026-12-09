@@ -10,11 +10,17 @@ const steps = [
 ] as const;
 type TutorialTarget = "Overview" | "Credential Studio" | "Agent Playground";
 
-export default function Tutorial({ onNavigate }: { onNavigate: (target: TutorialTarget) => void }) {
+export default function Tutorial({ onNavigate, demo = false }: { onNavigate: (target: TutorialTarget) => void; demo?: boolean }) {
   const [active, setActive] = useState(0);
   const [opened, setOpened] = useState([0]);
   function select(index: number) { setActive(index); setOpened(previous => previous.includes(index) ? previous : [...previous, index]); }
-  const step = steps[active];
+  const demoSteps = [
+    { ...steps[0], description: "Load workspace or Create draft in Credential Studio. Add a fictional draft to the demo wallet, then preview and explicitly approve an illustrated disclosure.", action: "Open Credential Studio", target: "Credential Studio" },
+    { ...steps[1], description: "In the demo Agent Playground, run a structured local task or generate a static explanation. No token, model request, MCP service or A2A peer is used.", tip: "For actual Anthropic explanations, switch Workspace mode to Live Testnet and use your private explanation token." },
+    { ...steps[2], description: "Use Simulate wallet connection in the header to inspect a local example. Live Testnet mode is separate and uses the real browser wallet.", tip: "A simulated wallet is not a connected account or an ownership proof." },
+    { ...steps[3], description: "Explore registry preparation, audit examples and payment controls with fictional credits. Each button produces a labelled local result.", tip: "Live credential issuance and proof verification still require the documented database, identity and issuer setup." },
+  ];
+  const step = demo ? demoSteps[active] : steps[active];
   return <section className="tutorial" aria-label="Quick-start tutorial"><div className="tutorial-hero"><span className="overline">A QUICK TOUR · ABOUT 3 MINUTES</span><h2>From first look to evidence.</h2><p>Four short steps to explore HealthTrust with the right expectations.</p><span className="tutorial-progress">{opened.length} of 4 steps opened · progress stays in this page</span></div>
     <div className="tutorial-layout"><nav className="tutorial-steps" aria-label="Tutorial steps">{steps.map((item, index) => <button key={item.title} aria-current={active === index ? "step" : undefined} onClick={() => select(index)}><span>{String(index + 1).padStart(2, "0")}</span><div><strong>{item.title}</strong><small>{item.tag}</small></div></button>)}</nav>
       <article className="tutorial-detail"><span className="chart-kicker violet">STEP {active + 1} · {step.tag}</span><h3>{step.title}</h3><p>{step.description}</p><div className="tutorial-tip"><strong>Keep in mind</strong><p>{step.tip}</p></div><div className="actions">{step.target === "demo" ? <Link className="button" href="/demo">{step.action} ↗</Link> : <button onClick={() => onNavigate(step.target as TutorialTarget)}>{step.action} →</button>}</div><div className="tutorial-paging"><button className="quiet" disabled={active === 0} onClick={() => select(active - 1)}>Previous step</button><span>{active + 1} / 4</span><button className="quiet" disabled={active === 3} onClick={() => select(active + 1)}>Next step</button></div></article></div>

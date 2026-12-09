@@ -1,8 +1,10 @@
+import { openLiveMode } from "./live-mode";
 import { test, expect } from "@playwright/test";
 import { readFile } from "node:fs/promises";
 
 test("colourful sample analytics filter, export aggregates and remain clearly illustrative", async ({ page }, testInfo) => {
   await page.goto("/dashboard");
+  await openLiveMode(page);
   await expect(page.getByRole("button", { name: "Start quick tutorial" })).toBeVisible();
   await page.getByRole("navigation", { name: "Workspace navigation" }).getByRole("button", { name: "Analytics", exact: true }).click();
   const panel = page.getByRole("region", { name: "Credential analytics" });
@@ -33,6 +35,7 @@ test("session analytics never substitute samples when authentication is cleared"
     requests: [{ id: "PRIVATE_REQUEST", state: "verified", category: "mandatory-training", expires_at: 0 }],
   } }));
   await page.goto("/dashboard");
+  await openLiveMode(page);
   await page.getByLabel("Access token", { exact: true }).fill("synthetic-chart-session-token");
   await page.getByRole("button", { name: "Load workspace" }).click();
   await expect(page.getByText("synthetic-verifier · verifier", { exact: true })).toBeVisible();
@@ -55,6 +58,7 @@ test("session analytics never substitute samples when authentication is cleared"
 
 test("hypothetical policy lab cannot display a real credential verification", async ({ page }) => {
   await page.goto("/dashboard");
+  await openLiveMode(page);
   await page.getByRole("navigation", { name: "Workspace navigation" }).getByRole("button", { name: "Analytics", exact: true }).click();
   const lab = page.getByRole("region", { name: "Hypothetical policy lab" });
   await lab.getByRole("button", { name: "Evaluate hypothetical scenario" }).click();
@@ -72,6 +76,7 @@ test("hypothetical policy lab cannot display a real credential verification", as
 test("tutorial opens four short steps and routes to real app features", async ({ page }, testInfo) => {
   const errors: string[] = []; page.on("pageerror", error => errors.push(error.message));
   await page.goto("/dashboard");
+  await openLiveMode(page);
   await page.getByRole("button", { name: "Start quick tutorial" }).click();
   await expect(page.getByRole("heading", { name: "Tutorial", exact: true })).toBeVisible();
   await expect(page.getByRole("link", { name: "Open synthetic journey" })).toHaveAttribute("href", "/demo");

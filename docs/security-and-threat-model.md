@@ -56,3 +56,18 @@ disabled retries limit individual requests; they are not a distributed spending
 cap. Configure provider budgets/rate limits. Multi-user access needs per-user
 identity and durable shared quotas. Production credential authentication and
 storage requirements are not relaxed by enabling this isolated demonstration.
+
+## Browser demonstration boundary
+
+The default synthetic workspace accepts only listed fictional categories and
+profiles; it provides no real-person or clinical-record input. Its guided operator
+profile has local demo permissions only and issues no API bearer credential.
+All simulated results identify no cryptographic verification and no chain
+transaction. Reference IDs are visibly demo-prefixed, not transaction hashes.
+
+No network service or wallet is contacted by these demo actions. Consent and
+fictional-credit approval are explicit. Replay, expiry, role denial, recipient
+restrictions, per-request/session limits and idempotency conflicts are exercised
+locally. Reset, reload or mode switching discards the in-memory state. Real
+backend authentication, encrypted storage, signing and payment gates are not
+weakened; live provisioning remains incomplete.

@@ -1,5 +1,19 @@
 # Testing and acceptance
 
+## Interactive dashboard demonstration
+
+The current frontend suite passes **31 unit tests and 40 desktop/mobile E2E
+checks**. Default demo tests block all `/api/*` requests and still complete
+loading, draft creation, wallet illustration, explicit consent and simulated
+review. Registry/card, all four local tasks, governance, audit/anchor examples,
+CSV provenance, profile denials and reset are exercised. Payment tests cover
+approval, recipient and amount limits, budget, idempotency and conflicts.
+
+Live-mode tests explicitly select Live Testnet and retain their original auth,
+consent, AI, wallet and disabled-spending assertions. Mode-switch tests confirm
+that tokens and demo records are discarded. No real model call or signature is
+made by these checks. Demo acceptance is not live credential acceptance.
+
 ## Analytics and tutorial checks
 
 The expanded suite passes 22 unit checks and 28 desktop/mobile E2E checks.

@@ -54,11 +54,11 @@ export function aggregateAnalytics(dataset: AnalyticsDataset, category = "all", 
   return { mix, proofStates, stages, credentialCount: credentials.length, requestCount: requests.length };
 }
 
-export function aggregateCsv(snapshot: ReturnType<typeof aggregateAnalytics>, source: "sample" | "session") {
+export function aggregateCsv(snapshot: ReturnType<typeof aggregateAnalytics>, source: "sample" | "session" | "demo") {
   // Only fixed labels and aggregate integers are exported: no IDs, attributes or token values.
   const rows = [["source", "chart", "category", "count"]];
   for (const [chart, series] of [["Credential mix", snapshot.mix], ["Request states", snapshot.proofStates], ["Issuance stages", snapshot.stages]] as const) {
-    for (const item of series) rows.push([source === "sample" ? "synthetic illustration" : "authenticated session snapshot", chart, item.label, String(item.value)]);
+    for (const item of series) rows.push([source === "sample" ? "synthetic illustration" : source === "demo" ? "browser demo workspace" : "authenticated session snapshot", chart, item.label, String(item.value)]);
   }
   return rows.map(row => row.map(cell => `"${cell.replaceAll('"', '""')}"`).join(",")).join("\r\n");
 }
