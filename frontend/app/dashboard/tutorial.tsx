@@ -1,0 +1,23 @@
+"use client";
+import Link from "next/link";
+import { useState } from "react";
+
+const steps = [
+  { title: "Explore a synthetic journey", tag: "NO SETUP NEEDED", description: "Choose demo Issuer, Holder and Verifier roles. Issue a fictional draft, preview the claims, approve sharing and inspect the simulated result.", tip: "The browser demo works without API tokens or a wallet. Its result is not cryptographic verification.", action: "Open synthetic journey", target: "demo" },
+  { title: "Ask an agent to explain", tag: "ADVISORY AI", description: "In Agent Playground, choose an explanation agent and a fixed synthetic scenario. Enter your private AI explanation access token and generate an explanation.", tip: "Use the separate explanation token, never your Anthropic API key. Claude cannot change a verification result.", action: "Open Agent Playground", target: "Agent Playground" },
+  { title: "Connect your Testnet wallet", tag: "WALLET CONTROL", description: "Select Testnet and your configured Concordium account in Wallet for Web. Use Connect wallet in the dashboard header and review the connection request.", tip: "A connected wallet is separate from API sign-in and does not establish professional identity or credential validity.", action: "Show wallet connection", target: "Overview" },
+  { title: "Understand the live milestone", tag: "EVIDENCE REQUIRED", description: "Once database, identity and issuer setup are ready, create a synthetic credential, add it to the holder wallet, inspect finality, then preview and consent to a proof request.", tip: "Keep live operations gated until configured. Only real verifier evidence and matching finalized readback support a verification claim.", action: "Open Credential Studio", target: "Credential Studio" },
+] as const;
+type TutorialTarget = "Overview" | "Credential Studio" | "Agent Playground";
+
+export default function Tutorial({ onNavigate }: { onNavigate: (target: TutorialTarget) => void }) {
+  const [active, setActive] = useState(0);
+  const [opened, setOpened] = useState([0]);
+  function select(index: number) { setActive(index); setOpened(previous => previous.includes(index) ? previous : [...previous, index]); }
+  const step = steps[active];
+  return <section className="tutorial" aria-label="Quick-start tutorial"><div className="tutorial-hero"><span className="overline">A QUICK TOUR · ABOUT 3 MINUTES</span><h2>From first look to evidence.</h2><p>Four short steps to explore HealthTrust with the right expectations.</p><span className="tutorial-progress">{opened.length} of 4 steps opened · progress stays in this page</span></div>
+    <div className="tutorial-layout"><nav className="tutorial-steps" aria-label="Tutorial steps">{steps.map((item, index) => <button key={item.title} aria-current={active === index ? "step" : undefined} onClick={() => select(index)}><span>{String(index + 1).padStart(2, "0")}</span><div><strong>{item.title}</strong><small>{item.tag}</small></div></button>)}</nav>
+      <article className="tutorial-detail"><span className="chart-kicker violet">STEP {active + 1} · {step.tag}</span><h3>{step.title}</h3><p>{step.description}</p><div className="tutorial-tip"><strong>Keep in mind</strong><p>{step.tip}</p></div><div className="actions">{step.target === "demo" ? <Link className="button" href="/demo">{step.action} ↗</Link> : <button onClick={() => onNavigate(step.target as TutorialTarget)}>{step.action} →</button>}</div><div className="tutorial-paging"><button className="quiet" disabled={active === 0} onClick={() => select(active - 1)}>Previous step</button><span>{active + 1} / 4</span><button className="quiet" disabled={active === 3} onClick={() => select(active + 1)}>Next step</button></div></article></div>
+    <section className="surface tutorial-faq"><h2>A few useful answers</h2><details><summary>Why are credential operations unavailable?</summary><p>The hosted API needs PostgreSQL, encryption and identity configuration, followed by a Testnet issuer registry and service. A wallet account or an Anthropic key does not replace those dependencies.</p></details><details><summary>Are the colourful charts showing live activity?</summary><p>The source label tells you. Synthetic illustration is a fixed example. Authenticated session charts use only the records loaded for your session; they are snapshots, not a network-wide view.</p></details><details><summary>Does an AI explanation verify a credential?</summary><p>No. AI explains fixed scenarios. Deterministic cryptographic checks and fresh, bound evidence are required for verification; workforce decisions remain with people.</p></details></section>
+  </section>;
+}

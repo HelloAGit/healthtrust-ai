@@ -30,3 +30,15 @@ explicit human approval. No current path spends funds or fabricates receipts.
 Production retention/legal-hold policy, jurisdictional review, independent
 security review, regulator validation and incident-response ownership remain
 unestablished. No regulatory approval or compliance certification is claimed.
+
+## Educational analytics and policy scenarios
+
+Analytics identify illustrative versus session-visible sources. Aggregate CSV
+exports omit record-level data. A historical proof state is not a current
+professional eligibility decision. Setup progress is an observed configuration
+checklist, not a compliance or verification score.
+
+The policy lab evaluates user-selected hypothetical assumptions solely for
+education. Even when all assumptions are selected, it reports human review
+required and no actual credential verification. Tutorial step-viewing progress
+does not certify training or satisfy operational acceptance.

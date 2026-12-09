@@ -5,14 +5,16 @@ import type { APIVerifiableCredential, CredentialProof, WalletApi } from "@conco
 import { anchorCommitment, issueToWallet, prove, registerAgent, testnetWallet, type RegistrationPlan, type Statement } from "../../lib/wallet";
 import "./workspace.css";
 import AgentExplanation from "./agent-explanation";
+import { AnalyticsPanel, PolicyLab, ReadinessPanel } from "./insights";
+import Tutorial from "./tutorial";
 
 const api = process.env.NEXT_PUBLIC_API_URL || "/api/backend";
 const expectedWallet = process.env.NEXT_PUBLIC_CONCORDIUM_OPERATOR_ADDRESS || "";
 const externalEthereum = process.env.NEXT_PUBLIC_ETHEREUM_ADDRESS || "";
-const tabs = ["Overview", "Credential Studio", "Proof Requests", "Agent Registry", "Agent Playground", "Governance Centre", "Audit Explorer", "Payments"] as const;
+const tabs = ["Overview", "Analytics", "Credential Studio", "Proof Requests", "Agent Registry", "Agent Playground", "Governance Centre", "Audit Explorer", "Payments", "Tutorial"] as const;
 const categories = ["professional-registration", "specialist-qualification", "mandatory-training", "professional-insurance"];
 type Row = { id: string; state: string; attributes: Record<string, string>; holder_subject: string; validFrom: string };
-type ProofRequest = { id: string; issuer: string; challenge: string; statement: Statement[]; state: string; expires_at: number };
+type ProofRequest = { id: string; issuer: string; challenge: string; statement: Statement[]; state: string; expires_at: number; category?: string };
 type Overview = { tenant: string; subject: string; roles: string[]; credentials: Row[]; requests: ProofRequest[]; issuer_did: string; schema_url: string; metadata_url: string };
 type Audit = { id: string; commitment: string; action: string; timestamp: number; anchor: unknown };
 
@@ -37,6 +39,7 @@ export default function Dashboard() {
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   const [setupNotice, setSetupNotice] = useState("");
+  const [apiConfigured, setApiConfigured] = useState(false);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -44,6 +47,7 @@ export default function Dashboard() {
       const data = await r.json();
       if (data.mode === "setup-required") setSetupNotice(data.notice || "Hosted API configuration is required.");
       else if (!r.ok) throw new Error("Health check failed");
+      else if (data.network === "testnet") setApiConfigured(true);
     }).catch(() => { if (!controller.signal.aborted) setSetupNotice("API is not connected. Credential operations remain unavailable."); });
     return () => controller.abort();
   }, []);
@@ -74,8 +78,8 @@ export default function Dashboard() {
     <nav className="sidebar" aria-label="Workspace navigation">
       <Link href="/" className="wordmark"><span className="brand-mark">H<span>+</span></span><span>HealthTrust<span className="brand-sub">AI WORKFORCE TRUST</span></span></Link>
       <div className="tenant-label">WORKSPACE</div><div className="tenant-name">{overview?.tenant || "Synthetic hospital"}<small>Research environment</small></div>
-      <div className="nav-items">{tabs.map((name, i) => <button key={name} aria-current={tab === name ? "page" : undefined} onClick={() => navigate(name)}><span className="nav-index">{["◫", "▤", "◇", "⊞", "⌘", "⚙", "◷", "▱"][i]}</span>{name}{name === "Payments" && <small>Optional</small>}</button>)}</div>
-      <div className="sidebar-footer"><span className="status-dot"/> Concordium Testnet<small>Synthetic data only</small><Link href="/demo">Open preserved local demo ↗</Link></div>
+      <div className="nav-items">{tabs.map((name, i) => <button key={name} aria-current={tab === name ? "page" : undefined} onClick={() => navigate(name)}><span className="nav-index" aria-hidden="true">{["◫", "◴", "▤", "◇", "⊞", "⌘", "⚙", "◷", "▱", "?"][i]}</span>{name}{name === "Payments" && <small>Optional</small>}</button>)}</div>
+      <div className="sidebar-footer"><span className="status-dot"/> Concordium Testnet<small>Synthetic data only</small><Link href="/demo">Try the synthetic journey ↗</Link></div>
     </nav>
     <div className="workspace-body">
       <div className="topbar"><span>HealthTrust <span className="divider">/</span> <strong>{tab}</strong></span><div className="topbar-actions"><span className="network-tag">TESTNET</span><button className="quiet" disabled={busy} onClick={() => run(async () => {
@@ -95,10 +99,15 @@ export default function Dashboard() {
 
         {tab === "Overview" && <>
           <div className="metric-grid">{[["Credentials", overview?.credentials.length, "Visible to this session"], ["Proof requests", overview?.requests.length, "Bound to holder and verifier"], ["Verified proofs", overview?.requests.filter(r => r.state === "verified").length, "Historical checks; inspect freshness"], ["Specialist agents", 4, "Local agents · registration unconfirmed"]].map(([label, count, text]) => <article className="metric" key={label}><span>{label}</span><strong>{count ?? "—"}</strong><small>{text}</small></article>)}</div>
+          <div className="tutorial-teaser"><div><span className="chart-kicker violet">NEW HERE?</span><h2>A brief guide to your first journey</h2><p>Explore the demo, ask an agent and understand the live Testnet milestones.</p></div><button onClick={() => navigate("Tutorial")}>Start quick tutorial →</button></div>
+          <AnalyticsPanel session={overview} compact/>
           <div className="content-grid"><section className="surface"><div className="surface-header"><h2>Credential journey</h2><span className="subtle">CONSENT AT EVERY DISCLOSURE</span></div><ol className="journey"><li><span>01</span><div><h3>Create a synthetic credential</h3><p>Registration, qualifications, training or insurance.</p></div></li><li><span>02</span><div><h3>Store it in the holder’s wallet</h3><p>Issuer registers lifetime metadata on Testnet.</p></div></li><li><span>03</span><div><h3>Present only what is needed</h3><p>Prove predicates or explicitly reveal selected attributes.</p></div></li><li><span>04</span><div><h3>Review the evidence</h3><p>Cryptographic checks, technical policy and audit commitments.</p></div></li></ol><button onClick={() => navigate("Credential Studio")}>Open Credential Studio →</button></section>
           <section className="surface"><div className="surface-header"><h2>Integration readiness</h2></div><div className="readiness"><div><span>API session</span><strong>{overview ? "Authenticated" : "Not connected"}</strong></div><div><span>Concordium wallet</span><strong>{wallet ? "Connected · Testnet" : "Not connected"}</strong></div><div><span>Web3 ID issuer</span><strong>{overview?.issuer_did ? "Configured · inspect evidence" : "Setup required"}</strong></div><div><span>CIS-8004 registration</span><strong>Check on-chain status</strong></div><div><span>x402 payments</span><strong>Disabled</strong></div></div><p className="small-note">A configured integration is not evidence of a successful transaction.</p><a href="https://docs.concordium.com/en/mainnet/how-to/web3-id/index.html" target="_blank" rel="noreferrer">Read Concordium integration guide ↗</a></section></div>
           <section className="surface"><div className="surface-header"><h2>Recent proof requests</h2><button className="text-button" onClick={() => navigate("Proof Requests")}>View requests →</button></div>{overview?.requests.length ? <table><thead><tr><th>Request</th><th>Status</th><th>Expires</th></tr></thead><tbody>{overview.requests.slice(-5).map(r => <tr key={r.id}><td>{r.id}</td><td>{r.state}</td><td>{new Date(r.expires_at * 1000).toLocaleTimeString()}</td></tr>)}</tbody></table> : <div className="empty-state"><span>◇</span><h3>No requests loaded</h3><p>Load a session, then create a proof request to begin a consented verification.</p></div>}</section>
         </>}
+
+        {tab === "Analytics" && <><AnalyticsPanel session={overview}/><div className="content-grid"><PolicyLab/><ReadinessPanel apiConfigured={apiConfigured} authenticated={Boolean(overview)} walletConnected={Boolean(wallet)} issuerConfigured={Boolean(overview?.issuer_did)}/></div></>}
+        {tab === "Tutorial" && <Tutorial onNavigate={navigate}/>}
 
         {tab === "Credential Studio" && <section className="surface"><h2>Create a synthetic Web3 ID credential</h2><p>Claims are restricted to fictional examples. Requires a configured Testnet issuer registry.</p><div className="form-grid"><label>Credential category<select value={category} onChange={e => setCategory(e.target.value)}>{categories.map(c => <option key={c}>{c}</option>)}</select></label><label>Holder subject<input value={holder} onChange={e => setHolder(e.target.value)}/></label></div><button disabled={busy || !can("issuer")} onClick={() => run(async () => { const data = await call("/v2/credentials/drafts", "POST", { holder_subject: holder, credential: { synthetic: true, category } }); await refresh(); return data; })}>Create draft</button><h2>Credentials visible to this session</h2>{overview?.credentials.length ? overview.credentials.map(c => <div className="record" key={c.id}><div><strong>{c.attributes.category}</strong><small>{c.id} · {c.state}</small></div><div className="actions"><button disabled={busy || !wallet || !can("holder") || c.state !== "draft"} onClick={() => run(async () => {
           if (!wallet || !overview) return;
