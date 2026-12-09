@@ -22,6 +22,14 @@ refinement passed a focused eight-check desktop/mobile rerun. No real inference,
 transaction was triggered by these tests. Credential backend provisioning and
 live acceptance remain incomplete; Clerk terms acceptance is still pending.
 
+Deployed `d882575` to Vercel production (Ready). The public dashboard passed
+1440×1000 and 390×844 checks for charts, filters, aggregate downloads,
+hypothetical outcomes and tutorial navigation with zero console errors. AI
+configuration remains ready; credential API remains setup-required and Testnet
+calls/payments stay disabled. See
+[deployment evidence](evidence/dashboard-insights-deployment.json) and draft
+[PR #14](https://github.com/HelloAGit/healthtrust-ai/pull/14).
+
 ## Native Testnet wallet profile — 9 December 2026
 
 The operator supplied the public Concordium account recorded in

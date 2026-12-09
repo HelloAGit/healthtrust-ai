@@ -1,0 +1,30 @@
+{
+  "observed_date": "2026-12-09",
+  "source_commit": "d882575e69f146d36cf0da37644bc24bde72f280",
+  "deployment_id": "dpl_7pcrptv3HxbqTtv84FnyejYvX7eH",
+  "target": "production",
+  "ready_state": "READY",
+  "dashboard_url": "https://healthtrust-ai-nine.vercel.app/dashboard",
+  "pull_request": "https://github.com/HelloAGit/healthtrust-ai/pull/14",
+  "features": ["Three colourful charts", "Source/category filters and sorting", "Accessible chart table", "Aggregate CSV export", "Hypothetical policy lab", "Observed setup checklist", "Four-step tutorial"],
+  "local_validation": {
+    "unit_tests_passed": 22,
+    "desktop_mobile_e2e_passed": 28,
+    "focused_visual_refinement_checks_passed": 8,
+    "typecheck": "passed",
+    "production_build": "passed",
+    "desktop_mobile_screenshots_inspected": true
+  },
+  "deployed_checks": [
+    { "viewport": "1440x1000", "charts": "passed", "filters": "passed", "csv": "passed", "hypothetical_lab": "passed", "tutorial": "passed", "console_errors": 0 },
+    { "viewport": "390x844", "charts": "passed", "filters": "passed", "csv": "passed", "hypothetical_lab": "passed", "tutorial": "passed", "console_errors": 0 }
+  ],
+  "ai_configuration_ready": true,
+  "credential_api_mode": "setup-required",
+  "live_testnet_calls": false,
+  "payments": "disabled",
+  "signatures_requested_by_checks": 0,
+  "provider_calls_made_by_checks": 0,
+  "new_on_chain_evidence": [],
+  "core_acceptance": "incomplete"
+}
