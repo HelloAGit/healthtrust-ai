@@ -1,5 +1,28 @@
 # Implementation audit
 
+## Native Testnet wallet profile — 9 December 2026
+
+The operator supplied the public Concordium account recorded in
+[wallet evidence](evidence/concordium-wallet-profile.json). SDK 12.1.0 accepted
+its Base58 checksum; the fixed Testnet node returned account index 20764 at a
+finalized block after the genesis check. This proves account existence on that
+network, not wallet ownership or professional identity. No signature or
+transaction was requested and funding was not assessed.
+
+Set `NEXT_PUBLIC_CONCORDIUM_OPERATOR_ADDRESS` for Production and Preview and
+redeployed source `9b41882` as `dpl_9i6ZYi9a8BLD221pKjcgdFbM5c8N` (Ready).
+The public dashboard returned 200 and its referenced JavaScript contains the
+configured address. Existing wallet connection checks now require that account
+and Testnet. No application code changed, so no unrelated tests were repeated.
+
+During the prior backend investigation, Neon Free resource
+`healthtrust-synthetic-postgres` was provisioned and connected to this Vercel
+project. Backend connection configuration and migrations are not yet completed.
+Clerk Hobby installation requires the operator's marketplace terms acceptance;
+its browser page is awaiting manual action. Encryption, API identity and issuer
+provisioning remain outstanding. The credential health endpoint still reports
+setup-required and live Testnet calls disabled. Core acceptance is incomplete.
+
 ## User-confirmed Anthropic inference — 8 December 2026
 
 The operator supplied the successful Verification explanation shown in Agent
