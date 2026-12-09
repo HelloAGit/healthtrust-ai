@@ -24,6 +24,15 @@ limits and payment idempotency conflicts. Existing live gates remain covered.
 No backend module, signing code or paid-provider configuration was changed.
 Live credential provisioning and core acceptance remain incomplete.
 
+Deployed `0712368` to Vercel production (Ready). The public dashboard completed
+the demo load/draft/wallet/consent journey and registry, agent, audit, governance
+and fictional-payment actions at 1440×1000 and 390×844, with every API request
+blocked: zero API calls and zero console errors. Real Anthropic configuration
+remains ready, while the live credential service reports setup-required and
+real payments remain disabled. See
+[deployment evidence](evidence/interactive-demo-deployment.json) and draft
+[PR #15](https://github.com/HelloAGit/healthtrust-ai/pull/15).
+
 ## Analytics, scenario lab and tutorial — 9 December 2026
 
 Added Overview chart previews, dedicated Analytics/Tutorial views, category and

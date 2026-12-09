@@ -1,0 +1,24 @@
+{
+  "observed_date": "2026-12-09",
+  "source_commit": "0712368945f50c80373cbd2b0325f3c6e821438e",
+  "deployment_id": "dpl_4keZKiivHei3NokmGdVjs7Rzd6QF",
+  "target": "production",
+  "ready_state": "READY",
+  "dashboard_url": "https://healthtrust-ai-nine.vercel.app/dashboard",
+  "pull_request": "https://github.com/HelloAGit/healthtrust-ai/pull/15",
+  "default_workspace_mode": "synthetic browser demo",
+  "local_validation": { "unit_tests_passed": 31, "desktop_mobile_e2e_passed": 40, "typecheck": "passed", "production_build": "passed" },
+  "deployed_checks": [
+    { "viewport": "1440x1000", "full_demo": "passed", "api_requests": 0, "console_errors": 0 },
+    { "viewport": "390x844", "full_demo": "passed", "api_requests": 0, "console_errors": 0 }
+  ],
+  "demonstrated_actions": ["load workspace", "create draft", "demo wallet entry", "explicit consent", "illustrated presentation", "registry examples", "local agent task", "static explanation", "audit examples", "governance", "fictional-credit receipt and idempotency"],
+  "live_ai_configuration_ready": true,
+  "live_credential_api_mode": "setup-required",
+  "live_testnet_calls": false,
+  "real_payments": "disabled",
+  "actual_proof_or_finality_established_by_demo": false,
+  "provider_calls_made_by_checks": 0,
+  "wallet_signatures_requested_by_checks": 0,
+  "core_acceptance": "incomplete"
+}
