@@ -18,7 +18,7 @@ test("workspace navigation and disabled spending are honest", async ({ page }) =
   await expect(page.getByRole("heading", { name: "Overview", exact: true })).toBeVisible();
   await expect(page.getByRole("button", { name: "Load workspace" })).toBeDisabled();
   const nav = page.getByRole("navigation", { name: "Workspace navigation" });
-  for (const name of ["Credential Studio", "Proof Requests", "Agent Registry", "Agent Playground", "Governance Centre", "Audit Explorer", "Payments"]) {
+  for (const name of ["Analytics", "Tutorial", "Credential Studio", "Proof Requests", "Agent Registry", "Agent Playground", "Governance Centre", "Audit Explorer", "Payments"]) {
     await nav.getByRole("button", { name: new RegExp(name) }).click();
     await expect(page.getByRole("heading", { name, exact: true })).toBeVisible();
   }

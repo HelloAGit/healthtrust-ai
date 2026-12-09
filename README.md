@@ -29,8 +29,11 @@ connection is unverified until an actual Anthropic request succeeds.
 
 ## Available implementation
 
-- Eight-section light dashboard at `/dashboard`; browser simulation and separate
+- Ten-section light dashboard at `/dashboard`; browser simulation and separate
   local signed API demo at `/demo`.
+- Colourful analytics with source/category filters, sorting, accessible chart
+  tables and aggregate-only CSV export; hypothetical policy lab, observed setup
+  checklist and a four-step quick tutorial. [Feature guide](docs/dashboard-features.md).
 - Modular API in `backend/healthtrust/`, preserving the legacy `backend/app.py`.
 - Signed access tokens, tenant/subject/role boundaries, encrypted records,
   optimistic concurrency, request bounds and process-local IP rate limiting.

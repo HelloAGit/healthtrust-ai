@@ -1,5 +1,19 @@
 # Testing and acceptance
 
+## Analytics and tutorial checks
+
+The expanded suite passes 22 unit checks and 28 desktop/mobile E2E checks.
+Analytics tests cover unknown-state grouping, historical proof classification,
+category filtering, export provenance and exclusion of caller-supplied labels.
+Browser tests cover CSV downloads, no sample substitution after token removal,
+plainly hypothetical policy results and four-step tutorial routing. Existing
+authentication, consent, AI and browser-demo tests remain in the full suite.
+Screenshots are disposable synthetic artifacts in ignored `work/`.
+
+Sample and mocked-session test cases do not establish live credential or
+Testnet functionality. The hypothetical policy lab is educational and never
+calls the cryptographic verifier or changes backend decisions.
+
 ## Anthropic explanation checks
 
 Run `cd frontend && npm run test:unit` for 17 browser-independent endpoint

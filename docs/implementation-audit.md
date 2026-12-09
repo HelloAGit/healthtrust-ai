@@ -1,5 +1,35 @@
 # Implementation audit
 
+## Analytics, scenario lab and tutorial — 9 December 2026
+
+Added Overview chart previews, dedicated Analytics/Tutorial views, category and
+source filters, bar sorting, accessible chart tables, aggregate-only CSV,
+an observed setup checklist and a four-step tutorial. The separate educational
+policy lab uses hypothetical assumptions and always reports no credential
+verification. Existing server policy, auth, wallet signing, AI and Testnet gates
+are preserved; no backend module or dependency was changed.
+
+Illustrative counts are labelled throughout, with no sample successful proof or
+finalized credential. Session data comes only from the loaded API response;
+clearing authentication cannot substitute samples. Export cells use fixed
+labels/counts and exclude tokens, identifiers, addresses and attributes.
+
+Validation: 22 unit tests and the full 28 desktop/mobile E2E checks passed,
+including filtering, export contents, source clearing, hypothetical outcomes,
+tutorial routing and preserved workflows. TypeScript and production build
+passed. Desktop/mobile screenshots were inspected; a small checklist layout
+refinement passed a focused eight-check desktop/mobile rerun. No real inference, signing or chain
+transaction was triggered by these tests. Credential backend provisioning and
+live acceptance remain incomplete; Clerk terms acceptance is still pending.
+
+Deployed `d882575` to Vercel production (Ready). The public dashboard passed
+1440×1000 and 390×844 checks for charts, filters, aggregate downloads,
+hypothetical outcomes and tutorial navigation with zero console errors. AI
+configuration remains ready; credential API remains setup-required and Testnet
+calls/payments stay disabled. See
+[deployment evidence](evidence/dashboard-insights-deployment.json) and draft
+[PR #14](https://github.com/HelloAGit/healthtrust-ai/pull/14).
+
 ## Native Testnet wallet profile — 9 December 2026
 
 The operator supplied the public Concordium account recorded in
