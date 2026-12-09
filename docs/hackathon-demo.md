@@ -2,7 +2,7 @@
 
 Start the platform using README. Show Testnet labels and unconfirmed integrations,
 all eight sections, deterministic agents, human governance and disabled payments.
-Counts come from actual API data; no fabricated activity is seeded.
+In Live Testnet mode, counts come from authenticated API data. The default Synthetic demo has separately labelled browser-only records and actions.
 
 Use `/demo` for the browser-only simulation described below. To exercise the
 preserved local signed demo, select Local API mode and run its separate legacy

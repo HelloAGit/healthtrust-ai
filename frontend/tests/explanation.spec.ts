@@ -1,9 +1,11 @@
+import { openLiveMode } from "./live-mode";
 import { test, expect } from "@playwright/test";
 
 test("unconfigured Anthropic is visibly gated and the endpoint fails closed", async ({ page, request }) => {
   expect((await (await request.get("/api/ai/explain")).json()).ready).toBe(false);
   expect((await request.post("/api/ai/explain", { data: { agent: "verification", scenario: "no-proof" } })).status()).toBe(503);
   await page.goto("/dashboard");
+  await openLiveMode(page);
   await page.getByRole("navigation").getByRole("button", { name: /Agent Playground/ }).click();
   const section = page.getByRole("region", { name: "Anthropic agent explanations" });
   await expect(section).toContainText("Setup required");
@@ -21,6 +23,7 @@ test("mocked explanation renders as advisory plain text and sends only the selec
       explanation: "<script>window.injected = true</script> Advisory fixture: no proof available.", model: "mock-provider-model", usage: { input_tokens: 100, output_tokens: 20 } } });
   });
   await page.goto("/dashboard");
+  await openLiveMode(page);
   await page.getByRole("navigation").getByRole("button", { name: /Agent Playground/ }).click();
   const section = page.getByRole("region", { name: "Anthropic agent explanations" });
   await expect(section).toContainText("connection not yet tested");
@@ -41,6 +44,7 @@ test("a rejected explanation never displays a successful provider response", asy
   await page.route("**/api/ai/explain", route => route.fulfill({ status: route.request().method() === "GET" ? 200 : 401,
     json: route.request().method() === "GET" ? { ready: true } : { detail: "A valid AI explanation access token is required." } }));
   await page.goto("/dashboard");
+  await openLiveMode(page);
   await page.getByRole("navigation").getByRole("button", { name: /Agent Playground/ }).click();
   const section = page.getByRole("region", { name: "Anthropic agent explanations" });
   await section.getByLabel("AI explanation access token").fill("wrong-token");

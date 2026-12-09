@@ -8,8 +8,9 @@ function ChartLegend({ series }: { series: Series }) {
   return <ul className="chart-legend">{series.map(item => <li key={item.label}><span className="legend-label"><i style={{ background: item.color }}/>{item.label}</span><strong>{item.value}</strong></li>)}</ul>;
 }
 
-export function AnalyticsPanel({ session, compact = false }: { session: AnalyticsDataset | null; compact?: boolean }) {
-  const [source, setSource] = useState<"sample" | "session">("sample");
+export function AnalyticsPanel({ session, compact = false, sessionKind = "authenticated" }: { session: AnalyticsDataset | null; compact?: boolean; sessionKind?: "authenticated" | "demo" }) {
+  const [source, setSource] = useState<"sample" | "session">(sessionKind === "demo" ? "session" : "sample");
+  const demo = sessionKind === "demo";
   const [category, setCategory] = useState("all");
   const [sort, setSort] = useState("category");
   const unavailable = source === "session" && !session;
@@ -24,20 +25,21 @@ export function AnalyticsPanel({ session, compact = false }: { session: Analytic
   });
 
   function download() {
-    const url = URL.createObjectURL(new Blob([aggregateCsv(snapshot, source)], { type: "text/csv;charset=utf-8" }));
-    const link = document.createElement("a"); link.href = url; link.download = `healthtrust-${source}-aggregates.csv`; link.click();
+    const exportSource = source === "session" && demo ? "demo" : source;
+    const url = URL.createObjectURL(new Blob([aggregateCsv(snapshot, exportSource)], { type: "text/csv;charset=utf-8" }));
+    const link = document.createElement("a"); link.href = url; link.download = `healthtrust-${exportSource}-aggregates.csv`; link.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
 
   return <section className="insights-panel" aria-label="Credential analytics">
-    <div className="insights-heading"><div><span className="overline">INSIGHTS, WITH CONTEXT</span><h2>Explore the credential landscape</h2><p>Understand the mix, follow requests and see where attention is needed.</p></div><span className={`source-pill ${source}`}>{source === "sample" ? "ILLUSTRATIVE · SYNTHETIC" : "AUTHENTICATED SNAPSHOT"}</span></div>
+    <div className="insights-heading"><div><span className="overline">INSIGHTS, WITH CONTEXT</span><h2>Explore the credential landscape</h2><p>Understand the mix, follow requests and see where attention is needed.</p></div><span className={`source-pill ${source}`}>{source === "sample" ? "ILLUSTRATIVE · SYNTHETIC" : demo ? "DEMO WORKSPACE SNAPSHOT" : "AUTHENTICATED SNAPSHOT"}</span></div>
     <div className="insights-toolbar">
-      <label>Chart data source<select aria-label="Chart data source" value={source} onChange={e => setSource(e.target.value as "sample" | "session")}><option value="sample">Synthetic illustration</option><option value="session" disabled={!session}>Authenticated session</option></select></label>
+      <label>Chart data source<select aria-label="Chart data source" value={source} onChange={e => setSource(e.target.value as "sample" | "session")}><option value="sample">Synthetic illustration</option><option value="session" disabled={!session}>{demo ? "Demo workspace" : "Authenticated session"}</option></select></label>
       <label>Analytics category<select aria-label="Analytics category" value={category} onChange={e => setCategory(e.target.value)}><option value="all">All categories</option>{credentialCategories.map(item => <option key={item.key} value={item.key}>{item.label}</option>)}</select></label>
       {!compact && <label>Bar order<select aria-label="Bar order" value={sort} onChange={e => setSort(e.target.value)}><option value="category">Category order</option><option value="count">Highest count first</option></select></label>}
       {!compact && <button className="quiet" disabled={unavailable} onClick={download}>Export aggregate CSV ↓</button>}
     </div>
-    <p className="analytics-provenance" role="note">{unavailable ? "Session no longer loaded. Sample data has not been substituted." : source === "sample" ? "Example counts only — not platform activity, verification results or Testnet confirmations." : "Only records visible to your authenticated session. Historical checks are not current eligibility; refresh the workspace to update this snapshot."}</p>
+    <p className="analytics-provenance" role="note">{unavailable ? demo ? "Load the demo workspace or create a draft to populate these charts. No API connection is needed." : "Session no longer loaded. Sample data has not been substituted." : source === "sample" ? "Example counts only — not platform activity, verification results or Testnet confirmations." : demo ? "Records from your browser-only demo actions. No authenticated API, verified proof or finalized transaction is represented." : "Only records visible to your authenticated session. Historical checks are not current eligibility; refresh the workspace to update this snapshot."}</p>
     <div className="chart-grid">
       <figure className="chart-card"><figcaption><span className="chart-kicker blue">CREDENTIAL MIX</span><h3>Across four credential types</h3></figcaption><div className="horizontal-chart" role="img" aria-label={`Credential mix: ${bars.map(item => `${item.label} ${item.value}`).join(", ")}`}>
         {bars.map(item => <div className="bar-row" key={item.label}><div><span>{item.label}</span><strong>{item.value}</strong></div><div className="bar-track"><span style={{ width: `${item.value / maxMix * 100}%`, background: item.color }}/></div></div>)}
@@ -45,7 +47,7 @@ export function AnalyticsPanel({ session, compact = false }: { session: Analytic
       <figure className="chart-card"><figcaption><span className="chart-kicker violet">REQUEST LANDSCAPE</span><h3>Consent and recorded checks</h3></figcaption><div className="donut-layout"><div className="donut-chart" role="img" aria-label={`Request states: ${snapshot.proofStates.map(item => `${item.label} ${item.value}`).join(", ")}`} style={{ background: segments.length ? `conic-gradient(${segments.join(", ")})` : "#e8edf3" }}><div><strong>{snapshot.requestCount}</strong><span>requests</span></div></div></div><ChartLegend series={snapshot.proofStates}/></figure>
       <figure className="chart-card"><figcaption><span className="chart-kicker teal">ISSUANCE PIPELINE</span><h3>Where credentials stand</h3></figcaption><div className="column-chart" role="img" aria-label={`Issuance stages: ${snapshot.stages.map(item => `${item.label} ${item.value}`).join(", ")}`}>{snapshot.stages.map(item => <div className="chart-column" key={item.label}><strong>{item.value}</strong><div><span style={{ height: `${item.value / maxStage * 100}%`, background: item.color }}/></div><small>{item.label}</small></div>)}</div><p className="chart-caption">Submitted does not mean finalized. Inspect the underlying evidence.</p></figure>
     </div>
-    {!compact && <details className="chart-data surface"><summary>Inspect accessible chart data</summary><div className="chart-table-wrap"><table><caption>Aggregate snapshot · {source === "sample" ? "synthetic illustration" : "authenticated session"}</caption><thead><tr><th>Chart</th><th>Category</th><th>Count</th></tr></thead><tbody>{[["Credential mix", snapshot.mix], ["Request states", snapshot.proofStates], ["Issuance stages", snapshot.stages]].flatMap(([name, series]) => (series as Series).map(item => <tr key={`${name}-${item.label}`}><td>{String(name)}</td><td>{item.label}</td><td>{item.value}</td></tr>))}</tbody></table></div></details>}
+    {!compact && <details className="chart-data surface"><summary>Inspect accessible chart data</summary><div className="chart-table-wrap"><table><caption>Aggregate snapshot · {source === "sample" ? "synthetic illustration" : demo ? "browser demo workspace" : "authenticated session"}</caption><thead><tr><th>Chart</th><th>Category</th><th>Count</th></tr></thead><tbody>{[["Credential mix", snapshot.mix], ["Request states", snapshot.proofStates], ["Issuance stages", snapshot.stages]].flatMap(([name, series]) => (series as Series).map(item => <tr key={`${name}-${item.label}`}><td>{String(name)}</td><td>{item.label}</td><td>{item.value}</td></tr>))}</tbody></table></div></details>}
   </section>;
 }
 
@@ -65,8 +67,13 @@ export function PolicyLab() {
   </section>;
 }
 
-export function ReadinessPanel({ apiConfigured, authenticated, walletConnected, issuerConfigured }: { apiConfigured: boolean; authenticated: boolean; walletConnected: boolean; issuerConfigured: boolean }) {
-  const signals = [
+export function ReadinessPanel({ apiConfigured, authenticated, walletConnected, issuerConfigured, demo = false }: { apiConfigured: boolean; authenticated: boolean; walletConnected: boolean; issuerConfigured: boolean; demo?: boolean }) {
+  const signals = demo ? [
+    { label: "Demo workspace loaded", present: apiConfigured, detail: "Synthetic records are available in this browser." },
+    { label: "Demo role selected", present: authenticated, detail: "This role grants no API or wallet access." },
+    { label: "Demo wallet illustrated", present: walletConnected, detail: "No real wallet connection or signature is implied." },
+    { label: "Illustrative issuer profile", present: issuerConfigured, detail: "No live issuer registry was provisioned by this demonstration." },
+  ] : [
     { label: "API configuration reported", present: apiConfigured, detail: "Database, encryption and identity settings must be in place." },
     { label: "Authenticated session loaded", present: authenticated, detail: "Use a valid role token; wallet connection does not grant API access." },
     { label: "Testnet wallet connected", present: walletConnected, detail: "Select your configured account and approve the connection." },

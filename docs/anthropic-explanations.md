@@ -33,7 +33,9 @@ must be enabled in the Anthropic account.
 
 ## Demonstrate and verify
 
-Open Dashboard → Agent Playground. Configuration readiness says **connection
+Select **Workspace mode → Live Testnet**, then open Agent Playground. The
+default Synthetic demo has static explanations that do not call Anthropic.
+Configuration readiness says **connection
 not yet tested**; it does not assert a successful API call. Select an agent and
 scenario, enter your explanation access token and click Generate live
 explanation. Only a successful provider response produces the Anthropic response

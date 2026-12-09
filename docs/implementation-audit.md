@@ -1,5 +1,38 @@
 # Implementation audit
 
+## Interactive synthetic dashboard — 9 December 2026
+
+The dashboard now defaults to an isolated Synthetic demo component. Load
+workspace and Create draft work without API tokens or a wallet. All sections
+have local, labelled demonstration actions, including consented presentation,
+registry/cards, structured agent tasks, static explanations, governance,
+audit examples and fictional-credit payment controls. A result summary links
+to the JSON output. Fixed synthetic inputs only; no personal records are used.
+
+The original live dashboard remains separate behind the Workspace mode
+selector. Switching modes discards tokens, consent and local records; the
+selector is disabled during an in-flight live operation. Demo roles cannot
+authenticate API calls. Demo result flags always identify browser simulation,
+no cryptographic verification and no on-chain transaction. Simulated receipt
+IDs/event references cannot be mistaken for real transaction hashes.
+
+Validation: 31 unit and 40 desktop/mobile E2E checks passed, along with
+TypeScript and the production build. With API routes blocked, the entire local
+credential/consent journey and other demo actions still work. Negative cases
+include wrong roles, expired/replayed requests, absent consent, recipient/amount
+limits and payment idempotency conflicts. Existing live gates remain covered.
+No backend module, signing code or paid-provider configuration was changed.
+Live credential provisioning and core acceptance remain incomplete.
+
+Deployed `0712368` to Vercel production (Ready). The public dashboard completed
+the demo load/draft/wallet/consent journey and registry, agent, audit, governance
+and fictional-payment actions at 1440×1000 and 390×844, with every API request
+blocked: zero API calls and zero console errors. Real Anthropic configuration
+remains ready, while the live credential service reports setup-required and
+real payments remain disabled. See
+[deployment evidence](evidence/interactive-demo-deployment.json) and draft
+[PR #15](https://github.com/HelloAGit/healthtrust-ai/pull/15).
+
 ## Analytics, scenario lab and tutorial — 9 December 2026
 
 Added Overview chart previews, dedicated Analytics/Tutorial views, category and

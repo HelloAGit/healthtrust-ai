@@ -1,3 +1,4 @@
+import { openLiveMode } from "./live-mode";
 import { test, expect } from "@playwright/test";
 import { readFileSync } from "node:fs";
 import path from "node:path";
@@ -15,6 +16,7 @@ test("same-origin bridge authenticates and blocks legacy routes and foreign orig
 test("workspace navigation and disabled spending are honest", async ({ page }) => {
   const errors: string[] = []; page.on("pageerror", e => errors.push(e.message));
   await page.goto("/dashboard");
+  await openLiveMode(page);
   await expect(page.getByRole("heading", { name: "Overview", exact: true })).toBeVisible();
   await expect(page.getByRole("button", { name: "Load workspace" })).toBeDisabled();
   const nav = page.getByRole("navigation", { name: "Workspace navigation" });
@@ -29,6 +31,7 @@ test("workspace navigation and disabled spending are honest", async ({ page }) =
 
 test("authenticated request, holder preview, consent gate and deterministic policy", async ({ page }) => {
   await page.goto("/dashboard");
+  await openLiveMode(page);
   await page.getByLabel("Access token", { exact: true }).fill(token("verifier"));
   await page.getByRole("button", { name: "Load workspace" }).click();
   await expect(page.getByText("synthetic-verifier · verifier", { exact: true })).toBeVisible();

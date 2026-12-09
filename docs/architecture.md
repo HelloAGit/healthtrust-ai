@@ -55,3 +55,17 @@ invoke tools, reach wallets or update deterministic outcomes. Anthropic sees
 only server-defined synthetic facts and the chosen agent role. The API key is
 used only in the server-to-provider authentication header. See
 [configuration and limits](anthropic-explanations.md). Live Testnet remains gated.
+
+## Isolated dashboard demo mode
+
+The page-level mode selector mounts either DemoWorkspace or the original live
+dashboard. DashboardDemo holds only fixed fictional records in per-component
+memory. It has no fetch, wallet, MCP, A2A or model dependency. The mode selector
+is disabled during a live operation. Unmounting discards demo records, role
+profiles, consent and receipts, and live token fields are not shared across modes.
+
+Demo analytics use an explicit browser-demo source label. Demo event references
+are not encrypted production records or cryptographic commitments. Static agent
+explanations and fictional-credit receipts cannot represent provider calls or
+real payments. The original signed backend and all live evidence gates remain
+separate and unchanged.
