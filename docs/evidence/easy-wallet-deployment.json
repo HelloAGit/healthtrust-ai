@@ -1,0 +1,25 @@
+{
+  "observed_date": "2026-12-09",
+  "source_commit": "bd19756780d200cf3412810eea61700e1a8e8cc1",
+  "deployment_id": "dpl_3Wmxbs7PYizjtuCeoFZgTCiwgrBQ",
+  "ready_state": "READY",
+  "production_url": "https://healthtrust-ai-nine.vercel.app/dashboard",
+  "pull_request": "https://github.com/HelloAGit/healthtrust-ai/pull/16",
+  "validation": {
+    "unit_passed": 39,
+    "desktop_mobile_e2e_passed": 56,
+    "typecheck": "passed",
+    "production_build": "passed",
+    "public_dashboard_http": 200,
+    "public_missing_extension_recovery": "passed",
+    "visual_review": "passed"
+  },
+  "wallet_approval_tests": "mock provider only; not genuine user-wallet evidence",
+  "public_health": {
+    "status": "setup-required",
+    "network": "testnet",
+    "live_calls_enabled": false,
+    "payments": "disabled"
+  },
+  "on_chain_evidence": []
+}
