@@ -2,6 +2,14 @@
 
 ## Easy read-only Testnet connection — 9 December 2026
 
+Production deployment `dpl_3Wmxbs7PYizjtuCeoFZgTCiwgrBQ` is READY at the
+public dashboard, source `bd19756780d200cf3412810eea61700e1a8e8cc1`.
+Public browser smoke confirmed HTTP 200, the default demo, connection controls
+and missing-extension guidance without a false connected badge. Screenshot
+review passed. Health still reports setup-required, live calls off and payments
+disabled. [Deployment evidence](evidence/easy-wallet-deployment.json);
+[draft PR 16](https://github.com/HelloAGit/healthtrust-ai/pull/16).
+
 Connect CCD wallet is available in the default synthetic dashboard. Public
 account approval uses the official wallet API, Testnet genesis checks and
 address checksum validation. Missing/locked extension, rejected approval,
